@@ -1,60 +1,45 @@
 ---
-import CTAButton from "../common/CTAButton.astro";
-import PlaceholderImage from "../common/PlaceholderImage.astro";
-import ScrollReveal from "../common/ScrollReveal.astro";
-import type { HeroData } from "../../data/homepage";
-import type { Locale } from "../../i18n/config";
-import { localized, localizedHref } from "../../i18n/utils";
+import type { SiteContent } from "../../data/content";
 
 interface Props {
-  data: HeroData;
-  lang: Locale;
+  data: SiteContent["home"]["hero"];
 }
 
-const { data, lang } = Astro.props;
+const { data } = Astro.props;
 ---
 
-<section class="relative min-h-screen flex items-center pt-16 hero-grid-bg">
+<section class="relative min-h-screen flex items-center pt-16 hero-grid-bg" aria-labelledby="hero-heading">
   <div class="container-content py-20 md:py-32">
-    <div class="max-w-3xl">
-      <ScrollReveal>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-wide leading-tight mb-6">
-          {localized(data.headline, lang)}
-        </h1>
-      </ScrollReveal>
-
-      <ScrollReveal delay={100}>
-        <p class="text-text-secondary text-lg md:text-xl mb-10 leading-relaxed">
-          {localized(data.subheadline, lang)}
-        </p>
-      </ScrollReveal>
-
-      <ScrollReveal delay={200}>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <CTAButton
-            label={localized(data.ctaPrimary.label, lang)}
-            href={localizedHref(data.ctaPrimary.href, lang)}
-            variant="primary"
-          />
-          <CTAButton
-            label={localized(data.ctaSecondary.label, lang)}
-            href={localizedHref(data.ctaSecondary.href, lang)}
-            variant="secondary"
-          />
+    <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8 lg:gap-12 items-center">
+      <!-- Left: Text content -->
+      <div>
+        <div data-reveal style="transition-delay: 0ms;">
+          <h1 id="hero-heading" class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide leading-tight mb-8">
+            {data.title}
+          </h1>
         </div>
-      </ScrollReveal>
-    </div>
-
-    <!-- Hero visual placeholder -->
-    <div class="mt-12 md:mt-16">
-      <ScrollReveal delay={300}>
-        <PlaceholderImage
-          alt="Perturb-seq workflow visualization"
-          width={1200}
-          height={500}
-          aspectRatio="12/5"
-        />
-      </ScrollReveal>
+        <div data-reveal style="transition-delay: 100ms;">
+          <div class="space-y-6 md:space-y-8 mb-10">
+            {data.paragraphs.map((paragraph) => (
+              <p class="text-text-secondary text-base md:text-lg leading-relaxed">{paragraph}</p>
+            ))}
+          </div>
+        </div>
+        <div data-reveal style="transition-delay: 200ms;">
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href={data.cta.href}
+              class="inline-flex items-center justify-center px-6 py-3 rounded text-sm font-medium tracking-wide transition-colors border border-accent text-accent hover:bg-accent/10"
+            >
+              {data.cta.label}
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Right: Hero image -->
+      <div data-reveal style="transition-delay: 300ms;">
+        <img src={data.image.src} alt={data.image.alt} class="w-full h-auto object-contain rounded-lg" />
+      </div>
     </div>
   </div>
 </section>

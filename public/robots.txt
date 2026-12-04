@@ -1,3 +1,30 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.example.com/sitemap-index.xml
+
+# AI Crawlers - Allow all major AI crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Omgili
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Sitemap
+Sitemap: https://pregen.cn/sitemap-index.xml

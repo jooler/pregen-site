@@ -1,0 +1,62 @@
+---
+export interface WorkflowStep {
+  title?: string;
+  desc?: string;
+  text?: string;
+}
+
+interface Props {
+  steps: readonly (WorkflowStep | string)[];
+  variant?: "detailed" | "boxes" | "wrap";
+  class?: string;
+}
+
+const { steps, variant = "detailed", class: className = "" } = Astro.props;
+
+const isObject = (step: WorkflowStep | string): step is WorkflowStep =>
+  typeof step === "object";
+const label = (step: WorkflowStep | string) =>
+  typeof step === "string" ? step : step.title ?? step.text ?? "";
+const description = (step: WorkflowStep | string) =>
+  typeof step === "string" ? "" : step.desc ?? "";
+---
+
+{variant === "detailed" ? (
+  <div class={`flex gap-1 ${className}`}>
+    {steps.map((step, i) => (
+      <>
+        {i > 0 && <span class="text-accent/50 text-lg flex-shrink-0 self-center">→</span>}
+        <div class="flex flex-col items-center flex-1 min-w-0">
+          <span class="text-sm font-semibold text-text-primary mb-1 text-center w-full line-clamp-2 min-h-[3em]">
+            {label(step)}
+          </span>
+          <div class="bg-bg-card border border-border rounded px-2 py-1.5 text-xs text-text-secondary text-justify leading-relaxed w-full flex-1 flex items-center">
+            {description(step)}
+          </div>
+        </div>
+      </>
+    ))}
+  </div>
+) : variant === "wrap" ? (
+  <div class={`flex flex-wrap items-center gap-2 ${className}`}>
+    {steps.map((step, i) => (
+      <>
+        {i > 0 && <span class="text-accent/50 text-lg flex-shrink-0">→</span>}
+        <div class="bg-bg-card border border-border rounded px-3 py-2 text-sm font-semibold text-text-primary">
+          {label(step)}
+        </div>
+      </>
+    ))}
+  </div>
+) : (
+  <div class={`flex gap-1 items-center ${className}`}>
+    {steps.map((step, i) => (
+      <>
+        {i > 0 && <span class="text-accent/50 text-lg flex-shrink-0">→</span>}
+        <div class="bg-bg-card border border-border rounded px-3 py-2 text-sm font-semibold text-text-primary text-center">
+          {label(step)}
+        </div>
+      </>
+    ))}
+  </div>
+)}

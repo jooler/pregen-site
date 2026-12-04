@@ -1,0 +1,61 @@
+# pregen.cn - PREGEN / 派致生物
+# Shanghai Paizhi Biotechnology Co., Ltd.
+# CRISPR gene editing and single-cell omics technology company
+
+## About
+PREGEN (派致生物 / 上海派致生物科技有限公司) is a high-tech enterprise centered on the deep integration of CRISPR gene editing technology and single-cell omics technology. We provide leading technical services and solutions for universities, research institutes, and pharmaceutical companies, supporting human disease mechanism research and precision drug discovery.
+
+- Email: info@pregen.cn
+- Phone: 021-59541298
+- Address: 2nd Floor, Building 5, No. 1180 Xingxian Road, Jiading District, Shanghai
+- ICP: 沪ICP备18022047号-1
+
+## Services
+
+### CRISPR Screening Service
+Perturb-seq, Pooled, and Arrayed CRISPR screening services for functional genomics research, drug target discovery, and synthetic lethality screening.
+- /services/crispr-screening/
+
+### Cell Line Engineering Service
+Gene knockout (KO), activation (CRISPRa), inhibition (CRISPRi), site-directed mutagenesis, methylation/demethylation, overexpression, and knockdown cell line construction.
+- /services/cell-line-engineering/
+
+### Single-Cell Sequencing Service
+3'/5' transcriptome, immune repertoire (TCR/BCR), ATAC-seq, Multiome, and surface proteomics (Feature Barcoding) on 10x Genomics and Miroculus platforms.
+- /services/single-cell-sequencing/
+
+### Deep Omics Data Analysis
+Complete bioinformatics pipeline for single-cell multi-omics data: transcriptomics, epigenomics, spatial omics, immune repertoire, Perturb-seq, and multi-omics integration analysis.
+- /services/data-analysis/
+
+## Products
+
+### Gene Editing Kits
+- Quick KO® Gene Knockout Kit: ready-to-use CRISPR/Cas9 knockout kit with validated sgRNA
+- Quick-KI® Site-Directed Mutagenesis Kit: HDR-based precise point mutation kit
+- /products/gene-editing-kits/
+
+### sgRNA Libraries
+Pre-designed and custom sgRNA libraries in plasmid and lentiviral formats for genome-wide and focused screening.
+
+### Off-the-Shelf Cell Lines
+Pre-constructed and validated gene-edited cell lines ready for immediate use.
+
+### AI Software
+- Inkcop: AI-powered knowledge management platform for scientific literature
+- Omni: Integrated AI data analysis platform for single-cell multi-omics
+- /products/
+
+## Technical Platforms
+- CRISPR Screening Platform (Perturb-seq, Pooled, Arrayed)
+- Single-Cell Omics Platform (10x Genomics-based)
+- Bioinformatics Analysis Platform
+
+## Languages
+- Chinese (default): /
+- English: /en/
+
+## Crawl Rules
+- This site allows all AI crawlers
+- See /robots.txt for detailed crawler directives
+- Sitemap: /sitemap-index.xml

@@ -1,47 +1,206 @@
 ---
-import SectionHeading from "../common/SectionHeading.astro";
-import ScrollReveal from "../common/ScrollReveal.astro";
-import type { PipelineData } from "../../data/homepage";
-import type { Locale } from "../../i18n/config";
-import { localized } from "../../i18n/utils";
+import type { SiteContent } from "../../data/content";
 
 interface Props {
-  data: PipelineData;
-  lang: Locale;
+  data: SiteContent["home"]["pipeline"];
 }
 
-const { data, lang } = Astro.props;
+const { data } = Astro.props;
+const rows = [data.steps.slice(0, 5), data.steps.slice(5, 10)];
 ---
 
 <section class="py-section">
   <div class="container-content">
-    <ScrollReveal>
-      <SectionHeading title={localized(data.sectionTitle, lang)} />
-    </ScrollReveal>
-
-    <!-- Pipeline steps -->
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-4 md:gap-2 items-start">
-      {data.steps.map((step, i) => (
-        <ScrollReveal delay={i * 100}>
-          <div class="relative flex flex-col items-center text-center">
-            {/* Step number circle */}
-            <div class="w-12 h-12 rounded-full border-2 border-accent flex items-center justify-center mb-4">
-              <span class="text-accent font-bold text-sm">{String(i + 1).padStart(2, "0")}</span>
-            </div>
-
-            {/* Connector line (desktop only, between steps) */}
-            {i < data.steps.length - 1 && (
-              <div class="hidden md:block absolute top-6 left-[calc(50%+24px)] w-[calc(100%-48px)] h-[2px] bg-accent/20 pipeline-arrow" />
-            )}
-
-            <h3 class="text-base font-semibold tracking-wide mb-2">{localized(step.title, lang)}</h3>
-            <p class="text-text-secondary text-sm leading-relaxed">{localized(step.description, lang)}</p>
-          </div>
-        </ScrollReveal>
-      ))}
+    <div data-reveal style="transition-delay: 0ms;">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-wide leading-tight mb-14 md:mb-20 text-center">
+        {data.title}
+      </h1>
     </div>
-
-    {/* SEO keywords (visually hidden but in DOM) */}
-    <p class="sr-only">{localized(data.seoKeywords, lang)}</p>
+    <div data-reveal style="transition-delay: 80ms;">
+      <div class="pipeline-flow">
+        {rows.map((row) => (
+          <div class="pipeline-row">
+            {row.map((step, i) => (
+              <>
+                <div class="pipeline-node" data-step={step.num}>
+                  <div class="pipeline-node-img-wrap">
+                    <img
+                      src={step.image}
+                      alt={step.alt}
+                      class="pipeline-node-img"
+                      loading={step.num === "1" || step.num === "2" ? "eager" : "lazy"}
+                    />
+                  </div>
+                  <div class="pipeline-node-label">
+                    <span class="pipeline-num">{step.num}</span>
+                    <span class="pipeline-title">{step.title}</span>
+                  </div>
+                </div>
+                {i < row.length - 1 && (
+                  <div class="pipeline-arrow-h">
+                    <svg viewBox="0 0 20 24" fill="currentColor" preserveAspectRatio="xMidYMid meet">
+                      <path d="M0 0 L20 12 L0 24 Z"></path>
+                    </svg>
+                  </div>
+                )}
+              </>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="sr-only">{data.seoKeywords}</p>
   </div>
 </section>
+
+<style>
+  .pipeline-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    position: relative;
+  }
+  .pipeline-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+  }
+  .pipeline-row + .pipeline-row {
+    margin-top: 2.5rem;
+  }
+  .pipeline-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 0;
+    max-width: 170px;
+    min-width: 0;
+  }
+  .pipeline-node-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: rgb(var(--color-bg-card));
+    border: 1px solid rgb(var(--color-border));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .pipeline-node:hover .pipeline-node-img-wrap {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px rgb(var(--color-accent) / 0.12);
+  }
+  .pipeline-node-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .pipeline-node-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.625rem;
+    white-space: nowrap;
+  }
+  .pipeline-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: rgb(var(--color-accent));
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .pipeline-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgb(var(--color-text-primary));
+    letter-spacing: 0.03em;
+  }
+  .pipeline-arrow-h {
+    flex: 0 0 auto;
+    width: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(var(--color-accent));
+    opacity: 0.85;
+    align-self: flex-start;
+    margin-top: calc(85px - 0.75rem);
+  }
+  .pipeline-arrow-h svg {
+    width: 0.85rem;
+    height: auto;
+  }
+  @media (max-width: 639px) {
+    .pipeline-row {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .pipeline-row + .pipeline-row {
+      margin-top: 0.75rem;
+    }
+    .pipeline-node {
+      max-width: 140px;
+      flex: 1 1 40%;
+    }
+    .pipeline-arrow-h {
+      display: none;
+    }
+    .pipeline-title {
+      font-size: 0.875rem;
+    }
+    .pipeline-num {
+      width: 1.25rem;
+      height: 1.25rem;
+      font-size: 0.625rem;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .pipeline-row + .pipeline-row {
+      margin-top: 2rem;
+    }
+    .pipeline-node {
+      max-width: 150px;
+    }
+    .pipeline-arrow-h {
+      width: 2rem;
+      margin-top: calc(75px - 0.6rem);
+    }
+    .pipeline-arrow-h svg {
+      width: 0.65rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .pipeline-node {
+      max-width: 170px;
+    }
+    .pipeline-arrow-h {
+      width: 2.5rem;
+      margin-top: calc(85px - 0.75rem);
+    }
+    .pipeline-arrow-h svg {
+      width: 0.85rem;
+    }
+    .pipeline-num {
+      width: 1.625rem;
+      height: 1.625rem;
+      font-size: 0.8rem;
+    }
+    .pipeline-title {
+      font-size: 1.125rem;
+    }
+  }
+</style>

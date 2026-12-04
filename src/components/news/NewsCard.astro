@@ -1,33 +1,84 @@
 ---
-import type { BilingualText, BilingualHref } from "../../i18n/utils";
-import type { Locale } from "../../i18n/config";
-import { localized, localizedHref } from "../../i18n/utils";
-import type { NewsItem } from "../../data/news";
+import type { SiteContent } from "../../data/content";
 
 interface Props {
-  item: NewsItem;
-  lang: Locale;
+  item: SiteContent["news"]["items"][number];
+  variant: "featured" | "secondary" | "compact";
+  readMore: string;
 }
 
-const { item, lang } = Astro.props;
+const { item, variant, readMore } = Astro.props;
+const badgeClass =
+  item.category === "product"
+    ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+    : item.category === "research"
+      ? "bg-blue-500/10 text-blue-600 dark:text-blue-400"
+      : "bg-accent/10 text-accent";
+
+const isFeatured = variant === "featured";
+const isSecondary = variant === "secondary";
+const titleClass = isFeatured
+  ? "text-xl md:text-2xl font-bold mb-3 tracking-wide group-hover:text-accent transition-colors"
+  : isSecondary
+    ? "text-base md:text-lg font-semibold mb-2 tracking-wide group-hover:text-accent transition-colors"
+    : "text-sm md:text-base font-semibold mb-1.5 tracking-wide group-hover:text-accent transition-colors";
+const summaryClass = isFeatured
+  ? "text-base leading-relaxed mb-4 text-text-secondary"
+  : isSecondary
+    ? "text-sm leading-relaxed mb-3 text-text-secondary"
+    : "text-sm leading-relaxed line-clamp-2 text-text-secondary";
+const contentClass = isFeatured ? "p-6 md:p-8" : isSecondary ? "p-5" : "p-4";
+const cardClass = `block bg-bg-card border border-border rounded-lg overflow-hidden card-lift group transition-all duration-300${isFeatured ? " flex flex-col md:flex-row" : ""}`;
 ---
 
-<a
-  href={localizedHref(item.href, lang)}
-  class="block bg-bg-card border border-border rounded-lg p-6 card-lift group"
->
-  <div class="flex items-center gap-3 mb-3">
-    <time class="text-text-secondary text-xs" datetime={item.date}>
-      {item.date}
-    </time>
-    <span class="text-xs px-2 py-0.5 bg-accent/10 text-accent rounded">
-      {localized(item.category, lang)}
-    </span>
+<a href={item.href} class={cardClass} itemtype="https://schema.org/Article" itemscope>
+  <!-- Image Section -->
+  <div
+    class:list={[
+      "relative overflow-hidden shrink-0 w-full",
+      isFeatured && "md:w-[55%]",
+    ]}
+    style="aspect-ratio: 16/9"
+  >
+    <div
+      class="relative w-full bg-bg-card rounded overflow-hidden w-full h-full"
+      style="aspect-ratio: 800/450"
+      role="img"
+      aria-label={item.title}
+    >
+      <!-- Subtle grid pattern placeholder -->
+      <div class="absolute inset-0 hero-grid-bg opacity-50"></div>
+      <!-- Center icon/text -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center">
+        <svg class="w-8 h-8 text-accent/30 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+          ></path>
+        </svg><span class="text-text-secondary/40 text-xs">800×450</span>
+      </div>
+    </div>
   </div>
-  <h3 class="text-base font-semibold tracking-wide mb-2 group-hover:text-accent transition-colors">
-    {localized(item.title, lang)}
-  </h3>
-  <p class="text-text-secondary text-sm leading-relaxed">
-    {localized(item.summary, lang)}
-  </p>
+  <!-- Content Section -->
+  <div class:list={["flex flex-col justify-center", contentClass]}>
+    <!-- Meta row -->
+    <div class="flex items-center gap-3 mb-3">
+      <time class="text-text-secondary text-xs" datetime={item.date} itemprop="datePublished">{item.date}</time>
+      <span class:list={["text-xs px-2 py-0.5 rounded", badgeClass]} itemprop="articleSection">{item.categoryLabel}</span>
+    </div>
+    <!-- Title -->
+    <h3 class={titleClass} itemprop="headline">{item.title}</h3>
+    <!-- Summary -->
+    <p class={summaryClass} itemprop="description">{item.summary}</p>
+    {isFeatured || isSecondary ? (
+      <span class="inline-flex items-center gap-1 text-accent text-sm font-medium group-hover:gap-2 transition-all">
+        {readMore}
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </span>
+    ) : null}
+  </div>
 </a>

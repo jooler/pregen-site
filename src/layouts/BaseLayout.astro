@@ -1,21 +1,30 @@
 ---
 import Header from "../components/common/Header.astro";
 import Footer from "../components/common/Footer.astro";
+import FloatingContact from "../components/common/FloatingContact.astro";
 import SchemaOrg from "../components/seo/SchemaOrg.astro";
 import "../styles/global.css";
-import { getAlternateUrl } from "../i18n/utils";
+import { company } from "../data/company";
+import { getAlternateUrl, getLocalizedPath, stripLocalePrefix } from "../i18n/utils";
 import type { Locale } from "../i18n/config";
 
 interface Props {
   lang: Locale;
   title: string;
   description: string;
-  ogImage?: string;
-  canonicalUrl?: string;
-  schemaOrg?: { type: string; data: Record<string, unknown> };
+  keywords: string;
+  canonicalPath?: string;
+  schemas?: Record<string, unknown>[];
 }
 
-const { lang, title, description, ogImage, canonicalUrl, schemaOrg } = Astro.props;
+const { lang, title, description, keywords, canonicalPath = Astro.url.pathname, schemas = [] } = Astro.props;
+const site = Astro.site ?? new URL("https://pregen.cn");
+const path = stripLocalePrefix(canonicalPath);
+const localizedPath = getLocalizedPath(path, lang);
+const canonicalUrl = new URL(localizedPath, site);
+const ogImage = new URL(company.logo, site).href;
+const rssHref = lang === "zh" ? "/rss.xml" : "/en/rss.xml";
+const rssTitle = lang === "zh" ? "派致生物 新闻资讯" : "PREGEN News";
 ---
 
 <html lang={lang} class="scroll-smooth">
@@ -24,20 +33,46 @@ const { lang, title, description, ogImage, canonicalUrl, schemaOrg } = Astro.pro
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow" />
+    <meta name="keywords" content={keywords} />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- Canonical -->
+    <link rel="canonical" href={canonicalUrl.href} />
+    <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage || "/images/og-default.png"} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="657" />
+    <meta property="og:image:height" content="306" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:url" content={canonicalUrl.href} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={lang === "zh" ? "派致生物" : "PREGEN"} />
     <meta property="og:locale" content={lang === "zh" ? "zh_CN" : "en_US"} />
-    <link rel="alternate" hreflang={lang === "en" ? "zh" : "en"} href={getAlternateUrl(Astro.url, lang === "en" ? "zh" : "en")} />
-    <link rel="alternate" hreflang="x-default" href={getAlternateUrl(Astro.url, "en")} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:locale:alternate" content={lang === "zh" ? "en_US" : "zh_CN"} />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="zh" href={getAlternateUrl(new URL(path, site), "zh")} />
+    <link rel="alternate" hreflang="en" href={getAlternateUrl(new URL(path, site), "en")} />
+    <link rel="alternate" hreflang="x-default" href={getAlternateUrl(new URL(path, site), "zh")} />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title={rssTitle} href={rssHref} />
     <!-- Font preconnect & load -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    {schemaOrg && <SchemaOrg type={schemaOrg.type} data={schemaOrg.data} />}
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {schemas.map((schema) => <SchemaOrg data={schema} />)}
     <!-- Theme initialization (runs before body renders to prevent flash) -->
     <script is:inline>
       (function() {
@@ -53,6 +88,7 @@ const { lang, title, description, ogImage, canonicalUrl, schemaOrg } = Astro.pro
       <slot />
     </main>
     <Footer lang={lang} />
+    <FloatingContact />
     <!-- Scroll reveal observer -->
     <script>
       const observer = new IntersectionObserver((entries) => {

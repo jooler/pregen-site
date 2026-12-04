@@ -1,0 +1,14 @@
+---
+import RedirectPage from "../../../components/common/RedirectPage.astro";
+import { getCompanyNewsArticles } from "../../../data/companyNews";
+
+export function getStaticPaths() {
+  return getCompanyNewsArticles().map((article) => ({
+    params: { slug: article.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+
+<RedirectPage target={`/company-news/${slug}/`} />

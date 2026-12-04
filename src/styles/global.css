@@ -9,6 +9,7 @@
   --color-bg-card-hover: 235 238 243;
   --color-text-primary: 17 24 39;
   --color-text-secondary: 107 114 128;
+  --color-text-tertiary: 156 163 175;
   --color-accent: 0 150 136;
   --color-accent-hover: 0 137 123;
   --color-border: 229 231 235;
@@ -21,6 +22,7 @@
   --color-bg-card-hover: 26 36 53;
   --color-text-primary: 232 237 242;
   --color-text-secondary: 139 149 165;
+  --color-text-tertiary: 107 117 133;
   --color-accent: 0 191 165;
   --color-accent-hover: 0 212 180;
   --color-border: 30 41 59;

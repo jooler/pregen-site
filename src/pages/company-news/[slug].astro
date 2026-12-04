@@ -1,0 +1,15 @@
+---
+import CompanyNewsArticlePage from "../../components/news/CompanyNewsArticlePage.astro";
+import { getCompanyNewsArticles } from "../../data/companyNews";
+
+export function getStaticPaths() {
+  return getCompanyNewsArticles().map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<CompanyNewsArticlePage lang="zh" article={article} />

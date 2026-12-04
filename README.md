@@ -1,6 +1,6 @@
-# BioTech Genomics — 企业官网
+# 派致生物 PREGEN — 企业官网
 
-基于 [Astro](https://astro.build/) 构建的 CRISPR 基因编辑生物科技公司官网，支持中英双语、亮暗主题切换。
+基于 [Astro](https://astro.build/) 构建的 CRISPR 基因编辑与单细胞组学公司官网，支持中英双语、亮暗主题切换。
 
 ## 技术栈
 
@@ -38,35 +38,30 @@ npm run preview
 ```
 src/
 ├── components/           # UI 组件
-│   ├── common/           # 通用组件（Header, Footer, CTAButton, ThemeToggle 等）
-│   ├── home/             # 首页区块组件（Hero, Pipeline, ServiceGrid 等）
-│   ├── services/         # 技术服务组件（ScreeningTabs, CellLineTable）
-│   ├── products/         # 产品组件（ProductCard, ProductGrid）
-│   ├── resources/        # 资源组件（TechPlatformCard, ProtocolCard, FAQItem）
-│   ├── news/             # 新闻组件（NewsCard）
+│   ├── common/           # 通用组件（Header, Footer, PageHero, Tabs, Workflow 等）
+│   ├── home/             # 首页区块组件（Hero, Pipeline, ServiceGrid）
+│   ├── services/         # 技术服务页面组件（CRISPR / 细胞株 / 单细胞 / 数据分析）
+│   ├── products/         # 产品页面组件（基因编辑试剂盒）
+│   ├── news/             # 新闻列表与新闻卡片
 │   └── seo/              # SEO 组件（SchemaOrg）
 ├── data/                 # 📌 站点数据（所有内容的唯一数据源）
-│   ├── navigation.ts     # 导航栏与页脚链接
-│   ├── homepage.ts       # 首页五屏内容
-│   ├── services.ts       # 技术服务数据（CRISPR筛选模式、细胞株类型）
-│   ├── products.ts       # 产品分类与条目
-│   ├── tech-resources.ts # 技术平台、Protocol、FAQ
-│   ├── news.ts           # 新闻条目
+│   ├── content/          # 中英文长文内容（zh.json / en.json）
+│   ├── navigation.ts     # 导航栏
 │   ├── company.ts        # 公司名称、联系方式、备案号
-│   └── seo.ts            # 每页 SEO 元数据
+│   ├── companyNews.ts    # 企业资讯文章（列表 + 详情内容）
+│   ├── seo.ts            # 每页 SEO 元数据
+│   ├── schema.ts         # Schema.org 结构化数据
+│   └── rss.ts            # RSS Feed 生成
 ├── i18n/                 # 国际化
 │   ├── config.ts         # 语言配置常量
-│   ├── utils.ts          # localized(), t(), getLangFromUrl() 等工具函数
-│   └── ui/               # UI 界面文案翻译
-│       ├── en.ts
-│       └── zh.ts
+│   └── utils.ts          # localized(), getLocalizedPath(), getLangFromUrl() 等
 ├── layouts/              # 页面布局
-│   ├── BaseLayout.astro  # HTML 壳、<head>、Header、Footer、主题初始化
+│   ├── BaseLayout.astro  # HTML 壳、<head>、Header、Footer、浮动客服
 │   └── PageLayout.astro  # BaseLayout + 页面标题横幅
 ├── pages/                # 路由页面
-│   ├── index.astro       # 根路径重定向至 /en/
-│   ├── en/               # 英文页面
-│   └── zh/               # 中文页面
+│   ├── index.astro       # 中文首页（默认语言，无前缀）
+│   ├── en/               # 英文页面（/en/）
+│   └── zh/               # 旧中文地址重定向到无前缀地址
 └── styles/
     └── global.css        # Tailwind 引入 + CSS 自定义属性（亮/暗主题）+ 动画
 ```
@@ -75,10 +70,11 @@ src/
 
 ### 🌐 中英双语
 
-- URL 前缀路由：`/en/` 和 `/zh/`
-- 内容数据使用 `{ en: "...", zh: "..." }` 双语字段
-- 组件通过 `localized(data, lang)` 解析当前语言
-- Header 中提供语言切换按钮
+- 默认语言：中文，直接使用根路径（`/`、`/contact/`、`/services/...`）
+- 英文页面使用 `/en/` 前缀（`/en/contact/`、`/en/services/...`）
+- 旧 `/zh/...` 地址自动重定向到对应的中文页面
+- 中英文长文内容分别存放在 `src/data/content/zh.json` 和 `en.json`
+- Header 中的语言切换按钮会保留当前页面路径
 
 ### 🎨 亮/暗主题
 
@@ -95,49 +91,42 @@ src/
 
 | 想修改的内容 | 编辑的文件 |
 |-------------|-----------|
+| 首页、服务、产品、新闻等页面文案 | `src/data/content/zh.json` / `en.json` |
+| 企业资讯文章与详情内容 | `src/data/companyNews.ts` |
 | 导航菜单 | `src/data/navigation.ts` |
-| 首页文案 | `src/data/homepage.ts` |
-| 技术服务描述 | `src/data/services.ts` |
-| 产品信息 | `src/data/products.ts` |
-| 技术资源/FAQ | `src/data/tech-resources.ts` |
-| 新闻条目 | `src/data/news.ts` |
-| 公司名称/联系方式 | `src/data/company.ts` |
-| SEO 标题/描述 | `src/data/seo.ts` |
-| UI 按钮文案 | `src/i18n/ui/en.ts` / `zh.ts` |
+| 公司名称/联系方式/页脚简介 | `src/data/company.ts` |
+| SEO 标题/描述/关键词 | `src/data/seo.ts` |
+| 结构化数据 | `src/data/schema.ts` |
+| RSS Feed | `src/data/rss.ts` |
 
-### 🖼️ 图片占位符
+### 🖼️ 图片资源
 
-使用 `PlaceholderImage` 组件，后续添加真实图片只需传入 `src` 属性：
-
-```astro
-<!-- 占位符模式（当前） -->
-<PlaceholderImage alt="描述" width={1200} height={500} aspectRatio="12/5" />
-
-<!-- 替换为真实图片 -->
-<PlaceholderImage alt="描述" width={1200} height={500} src="/images/hero.jpg" />
-```
+图片放在 `public/` 目录，通过根路径引用（例如 `/homepage.webp`）。新闻列表当前使用统一的图形占位卡，可在 `NewsCard.astro` 中替换为真实图片。
 
 ### 🔍 SEO
 
-- 每页独立 `<title>` 和 `<meta description>`
-- Schema.org JSON-LD 结构化数据（Organization / Service / Product / WebPage）
-- `<link rel="alternate" hreflang="...">` 双语替代链接
-- 自动生成 `sitemap-index.xml`
-- `robots.txt` 已配置
+- 每页独立的 `<title>`、`<meta description>`、`<meta keywords>`
+- Schema.org JSON-LD 结构化数据（Organization / Service / Product / Article / Breadcrumb）
+- 正确的中英文 `hreflang` 替代链接
+- 自动生成 `sitemap-index.xml`（不包含 `/zh/` 重定向页）
+- `robots.txt`、`llm.txt`、`llms-full.txt` 已配置
+- 中英文 RSS：`/rss.xml`、`/en/rss.xml`
 
-### ✨ 动效
+### ✨ 交互
 
-- 滚动渐入（fade-in + translateY）：`<ScrollReveal>` 组件
+- 滚动渐入：`data-reveal` + IntersectionObserver
 - 卡片悬停上浮：`.card-lift` CSS 类
-- FAQ 手风琴展开/收起
-- Tab 切换（CRISPR 筛选三种模式）
+- 技术服务 / 基因编辑试剂盒 Tab 切换
+- 新闻分类筛选
+- 右下角浮动销售咨询二维码
 
 ## 添加新页面
 
-1. 在 `src/data/` 中添加页面数据
+1. 在 `src/data/content/zh.json` 和 `en.json` 中添加页面内容
 2. 在 `src/data/seo.ts` 中添加 SEO 元数据
-3. 创建 `src/pages/en/new-page.astro` 和 `src/pages/zh/new-page.astro`
-4. 在 `src/data/navigation.ts` 中添加导航链接
+3. 创建 `src/pages/new-page.astro`（中文）和 `src/pages/en/new-page.astro`（英文）
+4. 如需保留旧 `/zh/new-page/` 地址，再创建对应的重定向页面
+5. 在 `src/data/navigation.ts` 中添加导航链接
 
 ## 部署
 

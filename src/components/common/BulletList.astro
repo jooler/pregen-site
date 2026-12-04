@@ -1,0 +1,63 @@
+---
+import type { Locale } from "../../i18n/config";
+
+export interface BulletItemData {
+  title?: string;
+  desc?: string;
+  sep?: string;
+  text?: string;
+}
+
+interface Props {
+  items: readonly BulletItemData[];
+  lang: Locale;
+  spacing?: "1.5" | "2";
+  variant?: "default" | "compact";
+  justify?: boolean;
+  class?: string;
+}
+
+const {
+  items,
+  lang,
+  spacing = "2",
+  variant = "default",
+  justify = true,
+  class: className = "",
+} = Astro.props;
+const spaceClass = spacing === "1.5" ? "space-y-1.5" : "space-y-2";
+const separator = lang === "zh" ? "　" : "　 ";
+const bulletClass =
+  variant === "compact"
+    ? "w-1 h-1 bg-accent/60 rounded-full mt-2 flex-shrink-0"
+    : "w-1.5 h-1.5 bg-accent rounded-full mt-1.5 flex-shrink-0";
+const strongClass =
+  variant === "compact"
+    ? "text-text-primary font-semibold"
+    : "text-text-primary font-semibold whitespace-nowrap";
+const itemClass = `flex items-start gap-2 text-text-secondary text-sm leading-relaxed${justify ? " text-justify" : ""}`;
+
+function renderItem(item: BulletItemData) {
+  return item.text ?? item.desc ?? "";
+}
+
+function separatorFor(item: BulletItemData) {
+  if (item.sep !== undefined) return item.sep;
+  return item.title?.match(/[:：]\s*$/) ? " " : separator;
+}
+---
+
+<ul class={`${spaceClass} ${className}`}>
+  {items.map((item) => (
+    <li class={itemClass}>
+      <span class={bulletClass}></span>
+      {item.title ? (
+        <div>
+          <strong class={strongClass}>{item.title}</strong>{separatorFor(item)}{renderItem(item)}
+        </div>
+      ) : (
+        <>{renderItem(item)}</>
+      )}
+    </li>
+  ))}
+</ul>

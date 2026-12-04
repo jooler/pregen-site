@@ -1,0 +1,86 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import ContentBlock from "../common/ContentBlock.astro";
+import BulletList from "../common/BulletList.astro";
+import DataTable from "../common/DataTable.astro";
+import Workflow from "../common/Workflow.astro";
+import { getSiteContent } from "../../data/content";
+import { pageSEO } from "../../data/seo";
+import { breadcrumbSchema, serviceSchema } from "../../data/schema";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const seo = pageSEO["cell-line-engineering"];
+const data = getSiteContent(lang)["cell-line"];
+const homeLabel = lang === "zh" ? "首页" : "Home";
+const servicesLabel = lang === "zh" ? "技术服务" : "Services";
+---
+
+<PageLayout
+  lang={lang}
+  title={seo.title[lang]}
+  description={seo.description[lang]}
+  keywords={seo.keywords[lang]}
+  canonicalPath={seo.path}
+  pageTitle={data.header.title}
+  pageSubtitle={data.header.subtitle}
+  schemas={[
+    serviceSchema({
+      lang,
+      name: data.header.title,
+      description: seo.description[lang],
+      path: seo.path,
+    }),
+    breadcrumbSchema(lang, [
+      { name: homeLabel, path: lang === "zh" ? "/" : "/en/" },
+      { name: servicesLabel, path: seo.path },
+      { name: data.header.title, path: seo.path },
+    ]),
+  ]}
+>
+  <div>
+    <div>
+      <div class="mb-8 mt-4">
+        <div class="float-right ml-6 mb-4 max-w-[480px]">
+          <img
+            src={data.intro.image.src}
+            alt={data.intro.image.alt}
+            class="w-full h-auto object-contain rounded-lg"
+          />
+        </div>
+        <h3 class="text-base font-semibold tracking-wide text-accent mb-2">{data.intro.heading}</h3>
+        {data.intro.paragraphs.map((paragraph) => (
+          <p class="text-text-secondary text-sm leading-relaxed mb-4 text-justify">{paragraph}</p>
+        ))}
+        <div class="space-y-3 mb-4">
+          {data.intro.technologies.map((tech) => (
+            <div class="pl-4 border-l-2 border-accent/30">
+              <strong class="text-text-primary font-semibold text-sm">{tech.title}</strong> <span class="text-text-secondary text-sm leading-relaxed ml-1">{tech.desc}</span>
+            </div>
+          ))}
+        </div>
+        <div class="clear-both"></div>
+      </div>
+
+      <ContentBlock heading={data.applications.heading} headingMb="2">
+        {data.applications.paragraphs.map((paragraph) => (
+          <p class="text-text-secondary text-sm leading-relaxed mb-4 text-justify">{paragraph}</p>
+        ))}
+        <BulletList items={data.applications.items} lang={lang} spacing="2" />
+      </ContentBlock>
+
+      <ContentBlock heading={data.table.heading} headingMb="2">
+        <DataTable rows={data.table.rows} variant="wide" />
+      </ContentBlock>
+
+      <ContentBlock heading={data.workflow.heading} headingMb="4">
+        <Workflow steps={data.workflow.steps} variant="boxes" />
+      </ContentBlock>
+    </div>
+    <p class="mt-6 text-text-secondary/60 text-xs">{data.note}</p>
+  </div>
+</PageLayout>

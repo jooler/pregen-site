@@ -1,6 +1,6 @@
 ---
 import { mainNav } from "../../data/navigation";
-import { localized, localizedHref, t } from "../../i18n/utils";
+import { localized, localizedHref } from "../../i18n/utils";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import type { Locale } from "../../i18n/config";
@@ -10,51 +10,57 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const homeHref = lang === "zh" ? "/" : "/en/";
+const brand = lang === "zh" ? "派致生物" : "PREGEN";
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-bg-primary/95 backdrop-blur-sm border-b border-border">
   <div class="container-content flex items-center justify-between h-16">
     <!-- Logo -->
-    <a href={lang === "en" ? "/en/" : "/zh/"} class="flex items-center gap-2">
-      <div class="w-8 h-8 bg-accent rounded-sm flex items-center justify-center">
-        <span class="text-bg-primary font-bold text-sm">BT</span>
-      </div>
-      <span class="font-semibold tracking-wide text-lg hidden sm:inline">{lang === "en" ? "BioTech Genomics" : "伯泰基因"}</span>
+    <a href={homeHref} class="flex items-center gap-2">
+      <img src="/pregen-logo-only.webp" alt="PREGEN" class="w-12 h-12 rounded-sm object-contain" />
+      <span class="font-semibold tracking-wide text-lg hidden sm:inline">{brand}</span>
     </a>
 
     <!-- Desktop Nav -->
     <nav class="hidden lg:flex items-center gap-8">
-      {mainNav.map(item => (
+      {mainNav.map((item) =>
         item.children ? (
           <div class="relative group">
-            <a
-              href={localizedHref(item.href, lang)}
-              class="text-text-secondary hover:text-text-primary transition-colors text-sm tracking-wide"
-            >
+            <span class="text-text-secondary hover:text-text-primary transition-colors text-sm tracking-wide cursor-default inline-flex items-center gap-1">
               {localized(item.label, lang)}
-            </a>
+              <svg class="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </span>
             <div class="absolute top-full left-0 pt-2 hidden group-hover:block">
               <div class="bg-bg-card border border-border rounded-lg py-2 min-w-[200px] shadow-lg">
-                {item.children.map(child => (
-                  <a
-                    href={localizedHref(child.href, lang)}
-                    class="block px-4 py-2 text-text-secondary hover:text-accent hover:bg-bg-card-hover transition-colors text-sm"
-                  >
-                    {localized(child.label, lang)}
-                  </a>
-                ))}
+                {item.children.map((child) =>
+                  child.href ? (
+                    <a
+                      href={localizedHref(child.href, lang)}
+                      class="block px-4 py-2 text-text-secondary hover:text-accent hover:bg-bg-card-hover transition-colors text-sm"
+                    >
+                      {localized(child.label, lang)}
+                    </a>
+                  ) : (
+                    <span class="block px-4 py-2 text-text-secondary/40 text-sm select-none">
+                      {localized(child.label, lang)}
+                    </span>
+                  ),
+                )}
               </div>
             </div>
           </div>
         ) : (
           <a
-            href={localizedHref(item.href, lang)}
+            href={localizedHref(item.href!, lang)}
             class="text-text-secondary hover:text-text-primary transition-colors text-sm tracking-wide"
           >
             {localized(item.label, lang)}
           </a>
-        )
-      ))}
+        ),
+      )}
     </nav>
 
     <!-- Language Switcher + Theme Toggle + Mobile Toggle -->
@@ -65,7 +71,7 @@ const { lang } = Astro.props;
       <button
         id="mobile-menu-btn"
         class="lg:hidden text-text-secondary hover:text-text-primary transition-colors"
-        aria-label={t("nav.menu", lang)}
+        aria-label={lang === "en" ? "Menu" : "菜单"}
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -77,32 +83,38 @@ const { lang } = Astro.props;
   <!-- Mobile Nav -->
   <div id="mobile-menu" class="hidden lg:hidden bg-bg-card border-b border-border">
     <nav class="container-content py-4 space-y-2">
-      {mainNav.map(item => (
+      {mainNav.map((item) =>
         item.children ? (
           <div class="space-y-1">
-            <a href={localizedHref(item.href, lang)} class="block py-2 text-text-primary font-medium text-sm">
+            <span class="block py-2 text-text-primary font-medium text-sm">
               {localized(item.label, lang)}
-            </a>
-            {item.children.map(child => (
-              <a href={localizedHref(child.href, lang)} class="block py-1 pl-4 text-text-secondary text-sm">
-                {localized(child.label, lang)}
-              </a>
-            ))}
+            </span>
+            {item.children.map((child) =>
+              child.href ? (
+                <a href={localizedHref(child.href, lang)} class="block py-1 pl-4 text-text-secondary text-sm">
+                  {localized(child.label, lang)}
+                </a>
+              ) : (
+                <span class="block py-1 pl-4 text-text-secondary/40 text-sm select-none">
+                  {localized(child.label, lang)}
+                </span>
+              ),
+            )}
           </div>
         ) : (
-          <a href={localizedHref(item.href, lang)} class="block py-2 text-text-primary text-sm">
+          <a href={localizedHref(item.href!, lang)} class="block py-2 text-text-primary text-sm">
             {localized(item.label, lang)}
           </a>
-        )
-      ))}
+        ),
+      )}
     </nav>
   </div>
 </header>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => {
-    menu?.classList.toggle('hidden');
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  btn?.addEventListener("click", () => {
+    menu?.classList.toggle("hidden");
   });
 </script>

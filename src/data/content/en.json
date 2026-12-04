@@ -1,0 +1,1304 @@
+{
+  "home": {
+    "header": null,
+    "hero": {
+      "title": "CRISPR Screening: The Core Corpus for Virtual Cells",
+      "paragraphs": [
+        "The central proposition of functional genomics is to systematically establish causal links between \"gene perturbation — molecular phenotype\" at the whole-genome scale. CRISPR screening is currently the most powerful tool for this — through sgRNA libraries targeting every gene, precise perturbations are introduced in living cells, and their downstream effects are read out at the transcriptomic, proteomic, and even spatial dimensions. This capacity for \"causal intervention\" is a unique value that no associative study method can provide.",
+        "The emergence of AI virtual cells is opening an entirely new dimension for this field. Virtual cells are predictive models trained on large-scale real molecular perturbation data, capable of simulating how cells behave under perturbation. The core \"corpus\" required for their training is precisely a systematic dataset covering whole-genome perturbations, spanning multi-omic layers, and possessing causal structure — and this is exactly the output of CRISPR screening technology. From transcriptomics (Perturb-seq) to proteomics and metabolomics, to spatially resolved multi-omic perturbation readouts, this paradigm is evolving from single-dimensional to a panoramic \"perturbation omics\" view.",
+        "With high-throughput Perturb-seq screening as our current flagship platform, we provide trainable, traceable core data corpus for building AI virtual cells. Meanwhile, we continuously track the frontier directions of perturbation omics, dedicated to delivering high-quality, scalable systematic functional genomic data production services for researchers."
+      ],
+      "cta": {
+        "label": "Contact Us",
+        "href": "/en/contact/"
+      },
+      "image": {
+        "src": "/homepage.webp",
+        "alt": "Perturb-seq workflow visualization"
+      }
+    },
+    "pipeline": {
+      "title": "One-Stop Perturb-seq Solution",
+      "steps": [
+        {
+          "num": "1",
+          "title": "Project Design",
+          "image": "/perturb-step1.webp",
+          "alt": "Project Design"
+        },
+        {
+          "num": "2",
+          "title": "Pilot Experiment",
+          "image": "/perturb-step2.webp",
+          "alt": "Pilot Experiment"
+        },
+        {
+          "num": "3",
+          "title": "Library Design",
+          "image": "/perturb-step3.webp",
+          "alt": "Library Design"
+        },
+        {
+          "num": "4",
+          "title": "Library Construction",
+          "image": "/perturb-step4.webp",
+          "alt": "Library Construction"
+        },
+        {
+          "num": "5",
+          "title": "Lentivirus Packaging",
+          "image": "/perturb-step5.webp",
+          "alt": "Lentivirus Packaging"
+        },
+        {
+          "num": "6",
+          "title": "Library Transduction",
+          "image": "/perturb-step6.webp",
+          "alt": "Library Transduction"
+        },
+        {
+          "num": "7",
+          "title": "Stress/Phenotype Screening",
+          "image": "/perturb-step7.webp",
+          "alt": "Stress/Phenotype Screening"
+        },
+        {
+          "num": "8",
+          "title": "Single-Cell Capture & Library Prep",
+          "image": "/perturb-step8.webp",
+          "alt": "Single-Cell Capture & Library Prep"
+        },
+        {
+          "num": "9",
+          "title": "NGS Sequencing",
+          "image": "/perturb-step9.webp",
+          "alt": "NGS Sequencing"
+        },
+        {
+          "num": "10",
+          "title": "Deep Data Analysis",
+          "image": "/perturb-step10.webp",
+          "alt": "Deep Data Analysis"
+        }
+      ],
+      "seoKeywords": "CRISPR single-cell screening, gene knockout screening, CRISPRa screening, CRISPRi screening, tumor immune target discovery, synthetic lethality screening"
+    },
+    "services": {
+      "title": "Services & Products",
+      "cards": [
+        {
+          "title": "CRISPR Screening",
+          "desc": "Perturb-seq · Pooled · Arrayed three screening modes",
+          "href": "/en/services/crispr-screening/",
+          "image": "/service-cards/crispr-screening.webp",
+          "alt": "CRISPR Screening"
+        },
+        {
+          "title": "Cell Line Engineering",
+          "desc": "Knockout · Activation · Inhibition · Mutation · Methylation/Demethylation · Overexpression · Knockdown",
+          "href": "/en/services/cell-line-engineering/",
+          "image": "/service-cards/cell-line-engineering.webp",
+          "alt": "Cell Line Engineering"
+        },
+        {
+          "title": "Single-Cell Sequencing",
+          "desc": "3'/5' Transcriptome · Immune Repertoire · ATAC-seq",
+          "href": "/en/services/single-cell-sequencing/",
+          "image": "/service-cards/single-cell-sequencing.webp",
+          "alt": "Single-Cell Sequencing"
+        },
+        {
+          "title": "Data Analysis",
+          "desc": "Deep analysis and visualization of single-cell multi-omics data",
+          "href": "/en/services/data-analysis/",
+          "image": "/service-cards/data-analysis.webp",
+          "alt": "Data Analysis"
+        },
+        {
+          "title": "Gene Editing Products",
+          "desc": "Knockout kits · Mutation kits · sgRNA libraries · Off-the-shelf cell lines",
+          "href": "/en/products/gene-editing-kits/",
+          "image": "/service-cards/gene-editing-products.webp",
+          "alt": "Gene Editing Products"
+        },
+        {
+          "title": "Software Tools",
+          "desc": "AI-driven research data analysis and knowledge management software",
+          "href": "/en/products/",
+          "image": "/service-cards/software-tools.webp",
+          "alt": "Software Tools"
+        }
+      ]
+    }
+  },
+  "contact": {
+    "header": {
+      "title": "Contact Us",
+      "subtitle": "Get in touch with our team to discuss your project needs"
+    },
+    "sectionTitle": "Connect With Us",
+    "sectionDesc": "Scan the QR codes below to follow us or reach our sales team",
+    "cards": [
+      {
+        "label": "Sales Inquiry",
+        "image": "/qr-sales-inquiry.webp",
+        "alt": "Sales Inquiry"
+      },
+      {
+        "label": "Xiaohongshu",
+        "image": "/qr-xiaohongshu.webp",
+        "alt": "Xiaohongshu"
+      },
+      {
+        "label": "WeChat Official Account",
+        "image": "/qr-wechat-official.webp",
+        "alt": "WeChat Official Account"
+      }
+    ]
+  },
+  "news": {
+    "header": {
+      "title": "News & Insights",
+      "subtitle": "Latest updates and announcements"
+    },
+    "pills": [
+      {
+        "key": "all",
+        "label": "All",
+        "active": true
+      },
+      {
+        "key": "technology",
+        "label": "Technology",
+        "active": false
+      },
+      {
+        "key": "product",
+        "label": "Product",
+        "active": false
+      },
+      {
+        "key": "research",
+        "label": "Research",
+        "active": false
+      }
+    ],
+    "items": [
+      {
+        "category": "technology",
+        "categoryLabel": "Technology",
+        "date": "2025-01-15",
+        "title": "Perturb-seq Technology Platform Update",
+        "summary": "Our Perturb-seq platform has been updated with improved library construction protocols and expanded cell type support, enabling higher throughput and more reliable functional genomic screening results.",
+        "href": "#",
+        "readMore": true
+      },
+      {
+        "category": "product",
+        "categoryLabel": "Product",
+        "date": "2024-12-20",
+        "title": "New sgRNA Library Products Released",
+        "summary": "A new series of focused sgRNA libraries for immune checkpoint and synthetic lethality screening are now available, covering over 500 target genes with optimized design algorithms.",
+        "href": "#",
+        "readMore": true
+      },
+      {
+        "category": "research",
+        "categoryLabel": "Research",
+        "date": "2024-11-10",
+        "title": "Collaboration on Virtual Cell Research",
+        "summary": "We are collaborating with research teams on generating high-quality genotype-phenotype association datasets for predictive cell modeling.",
+        "href": "#",
+        "readMore": true
+      },
+      {
+        "category": "technology",
+        "categoryLabel": "Technology",
+        "date": "2024-10-28",
+        "title": "CRISPR Screening Data Analysis Pipeline Upgraded",
+        "summary": "Our bioinformatics pipeline now supports integrated multi-omics analysis, combining CRISPR screen hits with transcriptomic and proteomic data for deeper biological insights.",
+        "href": "#",
+        "readMore": true
+      },
+      {
+        "category": "product",
+        "categoryLabel": "Product",
+        "date": "2024-10-15",
+        "title": "Cell Line Engineering Service Expansion",
+        "summary": "Expanded cell line engineering capabilities now include knock-in services for difficult-to-transfect cell types, with verified on-target integration rates above 80%.",
+        "href": "#",
+        "readMore": false
+      },
+      {
+        "category": "research",
+        "categoryLabel": "Research",
+        "date": "2024-09-22",
+        "title": "Publication: High-Throughput Functional Genomics in Oncology",
+        "summary": "Our research team co-authored a landmark study published in Nature Methods, demonstrating scalable functional genomic screening across 50 cancer cell lines.",
+        "href": "#",
+        "readMore": false
+      },
+      {
+        "category": "technology",
+        "categoryLabel": "Technology",
+        "date": "2024-09-05",
+        "title": "Single-Cell Sequencing Workflow Optimization",
+        "summary": "New sample preparation protocols reduce hands-on time by 40% while maintaining data quality, making single-cell experiments more accessible for routine research.",
+        "href": "#",
+        "readMore": true
+      },
+      {
+        "category": "research",
+        "categoryLabel": "Research",
+        "date": "2024-08-18",
+        "title": "Partnership with Leading Pharmaceutical Company",
+        "summary": "We have entered a strategic partnership with a top-10 pharma company to accelerate drug target discovery using our CRISPR screening platform.",
+        "href": "#",
+        "readMore": false
+      },
+      {
+        "category": "product",
+        "categoryLabel": "Product",
+        "date": "2024-08-01",
+        "title": "Gene Editing Kit Catalog Update Q3 2024",
+        "summary": "Our Q3 catalog update includes 12 new gene editing kits for stem cell applications, with validated efficiency data across multiple iPSC lines.",
+        "href": "#",
+        "readMore": false
+      }
+    ],
+    "noResults": "No articles found in this category.",
+    "readMore": "Read more"
+  },
+  "products": {
+    "header": {
+      "title": "AI Software",
+      "subtitle": "AI-driven research data analysis and knowledge management software"
+    },
+    "cards": [
+      {
+        "title": "Inkcop",
+        "desc": "An AI-powered knowledge management platform that helps researchers organize, retrieve, and connect scientific literature with intelligent summarization and semantic search.",
+        "cta": "Download / Try Now",
+        "href": "https://www.inkcop.com/"
+      },
+      {
+        "title": "Omni",
+        "desc": "An integrated AI data analysis platform for single-cell multi-omics, providing automated pipelines, interactive visualization, and AI-assisted interpretation for biomedical research.",
+        "cta": "Download / Try Now",
+        "href": "https://bioinfor.omnecells.com/#/login"
+      }
+    ]
+  },
+  "gene-kits": {
+    "header": {
+      "title": "Gene Editing Kits",
+      "subtitle": "Ready-to-use CRISPR gene editing kits for knockout and mutagenesis applications"
+    },
+    "kits": [
+      {
+        "tab": "Quick KO® Gene Knockout Kit",
+        "image": {
+          "src": "/gene-knockout-kit.webp",
+          "alt": "Quick KO® Gene Knockout Kit"
+        },
+        "paragraphs": [
+          "Quick KO® is a ready-to-use (all-in-one) gene editing knockout kit developed based on the Type II CRISPR-Cas system. The kit contains expression vectors for validated high-efficiency gRNAs, transfection/infection reagents, and a verification suite. Through two delivery methods — plasmid transfection or lentiviral infection — multi-guide sgRNAs are expressed in cells, directing the Cas9 nuclease to cleave the target gene, generating DNA double-strand breaks, and utilizing the cell's own non-homologous end joining (NHEJ) mechanism to achieve gene knockout.",
+          "Depending on the transfection difficulty of different cell types, either a plasmid transfection protocol or a lentiviral infection protocol can be selected, eliminating the need for separate plasmid extraction or lentivirus packaging."
+        ],
+        "sections": [
+          {
+            "heading": "Key Features",
+            "items": [
+              {
+                "title": "Ready-to-use:",
+                "desc": "All-in-one design, containing plasmids, PCR enzymes, and verification suite.",
+                "sep": " "
+              },
+              {
+                "title": "Multi-guide sgRNA design:",
+                "desc": "Optimized multi-guide sgRNA expression design to improve knockout efficiency.",
+                "sep": " "
+              },
+              {
+                "title": "Selectable markers:",
+                "desc": "Contains drug selection markers and fluorescent markers for flexible selection based on experimental needs.",
+                "sep": " "
+              },
+              {
+                "title": "Streamlined workflow:",
+                "desc": "No need to design and construct vectors independently.",
+                "sep": " "
+              }
+            ]
+          },
+          {
+            "heading": "Kit Components",
+            "items": [
+              {
+                "text": "Vector expressing Cas9 nuclease"
+              },
+              {
+                "text": "Vector expressing sgRNA targeting the gene of interest and non-targeting sgRNA vector"
+              },
+              {
+                "text": "Verification suite (containing identification primers and controls)"
+              }
+            ]
+          },
+          {
+            "heading": "Protocol Selection",
+            "table": [
+              [
+                "Protocol Type",
+                "Applicable Scenarios",
+                "Delivery Method"
+              ],
+              [
+                "Plasmid Transfection Protocol",
+                "Easily transfectable cell lines (e.g., HEK293T, HeLa, etc.)",
+                "Lipofection or electroporation"
+              ],
+              [
+                "Lentiviral Infection Protocol",
+                "Hard-to-transfect cells (e.g., primary cells, stem cells, suspension cells, etc.)",
+                "Lentiviral particle infection"
+              ]
+            ]
+          },
+          {
+            "heading": "Applications",
+            "items": [
+              {
+                "text": "Gene function research"
+              },
+              {
+                "text": "Drug target discovery and validation"
+              },
+              {
+                "text": "Cell model construction"
+              },
+              {
+                "text": "Synthetic lethality research"
+              },
+              {
+                "text": "Gene therapy preclinical target screening"
+              }
+            ]
+          },
+          {
+            "heading": "Experimental Workflow",
+            "workflow": [
+              {
+                "title": "① Day 1 — Cell Preparation",
+                "desc": "Seed target cells to appropriate density."
+              },
+              {
+                "title": "② Day 2-3 — Transduction/Transfection",
+                "desc": "Perform plasmid transfection or lentiviral infection according to the selected protocol."
+              },
+              {
+                "title": "③ Day 3-5 — Selection & Expansion",
+                "desc": "Apply drug selection or fluorescence sorting based on the selection marker carried by the vector to obtain enriched knockout cell populations."
+              },
+              {
+                "title": "④ Day 5-7 — Efficiency Validation (Pooled Clone)",
+                "desc": "Use identification primers from the verification suite to confirm target gene editing efficiency via PCR and sequencing."
+              },
+              {
+                "title": "⑤ Day 7-30 — Monoclonal Screening (Optional)",
+                "desc": "Perform monoclonal culture of successfully knocked-out pooled clone cells, and use identification primers from the verification suite to confirm the genotype of monoclonal cells via PCR and sequencing."
+              }
+            ]
+          }
+        ],
+        "note": "The above product description is based on standard experimental protocols. Specific experimental parameters need to be determined based on research objectives and sample conditions. Please contact our technical team for detailed experimental protocols and technical support."
+      },
+      {
+        "tab": "Quick-KI® Site-Directed Mutagenesis Kit",
+        "image": null,
+        "paragraphs": [
+          "Quick-KI® is a ready-to-use (all-in-one) gene site-directed mutagenesis kit developed based on the Type II CRISPR-Cas9 system and homology-directed repair (HDR) mechanism. The kit contains validated high-efficiency gRNA-Cas9 expression plasmids, Donor plasmids, and a verification suite. Through co-transfection, both are delivered into cells, where gRNA guides Cas9 protein to cleave the target gene at a specific site, generating DNA double-strand breaks (DSB), while using the mutant sequence carried by the Donor plasmid as a repair template, utilizing the cell's own HDR pathway to achieve precise point mutations at the target site.",
+          "For coding genes in human, mouse, and other species, pre-designed solutions are adopted, eliminating the need to design and construct Donor vectors independently, helping researchers efficiently complete cell gene site-directed mutagenesis experiments."
+        ],
+        "sections": [
+          {
+            "heading": "Key Features",
+            "items": [
+              {
+                "title": "Ready-to-use:",
+                "desc": "All-in-one design, containing gRNA-Cas9 plasmid, Donor plasmid, and verification suite.",
+                "sep": " "
+              },
+              {
+                "title": "Precise Point Mutation:",
+                "desc": "Based on HDR mechanism for single base or small fragment precise substitution, with heritable editing results.",
+                "sep": " "
+              },
+              {
+                "title": "Dual Marker Selection:",
+                "desc": "gRNA-Cas9 plasmid carries BSD resistance marker, Donor plasmid carries Puro resistance marker and mCherry fluorescent marker, supporting both drug selection and flow cytometry sorting enrichment methods.",
+                "sep": " "
+              },
+              {
+                "title": "Streamlined Workflow:",
+                "desc": "No need to design and construct Donor vectors independently, reducing pre-experiment preparation time.",
+                "sep": " "
+              },
+              {
+                "title": "Comprehensive Validation:",
+                "desc": "Includes genotyping primers and PCR Master Mix for convenient and rapid verification of editing results.",
+                "sep": " "
+              }
+            ]
+          },
+          {
+            "heading": "Kit Components",
+            "items": [
+              {
+                "text": "gRNA-Cas9 expression plasmid (with BSD resistance marker)"
+              },
+              {
+                "text": "Donor plasmid (with Puro resistance marker and mCherry fluorescent marker)"
+              },
+              {
+                "text": "Cell Lysis Buffer (for rapid genomic DNA extraction)"
+              },
+              {
+                "text": "Verification suite (containing PCR Master Mix, two pairs of nested PCR identification primers, and ddH₂O)"
+              }
+            ]
+          },
+          {
+            "heading": "Protocol Selection",
+            "table": [
+              [
+                "Protocol Type",
+                "Applicable Scenarios",
+                "Selection Method"
+              ],
+              [
+                "Lipofection Protocol",
+                "Easily transfectable adherent cells (e.g., HEK293T, HeLa, etc.)",
+                "Drug selection (Puro/BSD) or flow sorting (mCherry)"
+              ],
+              [
+                "Electroporation Protocol",
+                "Hard-to-transfect cells (e.g., suspension cells, primary cells, etc.)",
+                "Drug selection (Puro/BSD) or flow sorting (mCherry)"
+              ]
+            ]
+          },
+          {
+            "heading": "Applications",
+            "items": [
+              {
+                "text": "Gene function research (effect of point mutations on protein function)"
+              },
+              {
+                "text": "Disease model construction (simulating clinical mutation sites)"
+              },
+              {
+                "text": "Drug target validation and drug resistance mechanism research"
+              },
+              {
+                "text": "Pre-gene therapy mutant screening"
+              },
+              {
+                "text": "Protein structure and function relationship research"
+              }
+            ]
+          },
+          {
+            "heading": "Experimental Workflow",
+            "workflow": [
+              {
+                "title": "① Day 1 — Cell Preparation",
+                "desc": "Seed target cells to appropriate density, confirm transfection efficiency > 30%."
+              },
+              {
+                "title": "② Day 2 — Co-transfection",
+                "desc": "Mix gRNA-Cas9 plasmid and Donor plasmid at 1.5:1 ratio, perform lipofection or electroporation."
+              },
+              {
+                "title": "③ Day 3-5 — Selection & Enrichment",
+                "desc": "Based on marker selection, perform drug selection (Puro/BSD) or flow sorting (mCherry positive) to obtain enriched pooled clone cells."
+              },
+              {
+                "title": "④ Day 5-7 — Pooled Clone Validation",
+                "desc": "Use nested PCR primers from the verification suite to confirm editing efficiency of pooled clones via PCR and Sanger sequencing."
+              },
+              {
+                "title": "⑤ Day 7-30 — Monoclonal Screening",
+                "desc": "Perform limited dilution on pooled clone cells, pick monoclonal cultures, and verify monoclonal cell genotypes via nested PCR and Sanger sequencing."
+              }
+            ]
+          }
+        ],
+        "note": "The above product description is based on standard experimental protocols. Specific experimental parameters need to be determined based on research objectives and sample conditions. Please contact our technical team for detailed experimental protocols and technical support."
+      }
+    ]
+  },
+  "crispr": {
+    "header": {
+      "title": "CRISPR Screening Service",
+      "subtitle": "Three screening modes for diverse functional genomics applications"
+    },
+    "modes": [
+      {
+        "tab": "Perturb-seq (Single-Cell CRISPR Screening)",
+        "image": {
+          "src": "/perturb-seq.webp",
+          "alt": "Perturb-seq (Single-Cell CRISPR Screening) visualization"
+        },
+        "paragraphs": [
+          "Conventional single-cell sequencing reveals the 'state' (What) of cells but struggles to explain the underlying 'cause' (Why). Perturb-seq combines CRISPR-mediated genetic perturbation with single-cell transcriptomic sequencing, simultaneously achieving genetic perturbation (knockout/activation/inhibition, etc.) and whole-transcriptome readout within the same cell, thereby establishing causal links between 'genetic perturbation—molecular phenotype' at the whole-genome scale.",
+          "The core breakthrough of this technology lies in the fact that it does not observe correlations, but rather measures downstream effects by directly intervening in gene function — this is irreplaceable for functional genomics research, drug target discovery, and disease mechanism elucidation."
+        ],
+        "sections": [
+          {
+            "heading": "Applications",
+            "items": [
+              {
+                "text": "High-throughput gene function discovery, transcriptomic phenotype analysis, data production for predictive models"
+              }
+            ]
+          },
+          {
+            "heading": "Workflow",
+            "workflow": [
+              {
+                "title": "① Project Design",
+                "desc": "Define experimental plan and technical route based on research goals, cell model, screening scale, and phenotype requirements"
+              },
+              {
+                "title": "② Pilot Experiment",
+                "desc": "Cell authentication, drug selection concentration testing, Cas9/dCas9 stable cell line construction, infection efficiency testing, etc."
+              },
+              {
+                "title": "③ sgRNA Library Design",
+                "desc": "Design sgRNA library covering target gene regions based on genomic databases and algorithms, supporting whole-genome/sub-library/custom library"
+              },
+              {
+                "title": "④ Lentiviral Library Construction",
+                "desc": "Standardized library packaging, titer determination, and quality control"
+              },
+              {
+                "title": "⑤ Library Transduction",
+                "desc": "Optimize transduction conditions, control MOI, ensure uniform genomic integration"
+              },
+              {
+                "title": "⑥ Single-Cell Capture & Library Prep",
+                "desc": "Single-cell isolation and Perturb-seq library construction based on 10x Genomics / Miroculus platform"
+              },
+              {
+                "title": "⑦ NGS Sequencing",
+                "desc": "Standardized high-throughput sequencing"
+              },
+              {
+                "title": "⑧ Data Analysis & Visualization",
+                "desc": "From raw data QC, sgRNA counting & assignment, to differential expression analysis, perturbation effect evaluation & visualization"
+              }
+            ]
+          },
+          {
+            "heading": "Key Capabilities",
+            "items": [
+              {
+                "title": "Deep dual-tech integration",
+                "desc": "The core team is proficient in both CRISPR gene editing and single-cell sequencing, effectively bridging each step from molecular cloning to data interpretation, reducing cross-tech communication loss and experimental error.",
+                "sep": "　 "
+              },
+              {
+                "title": "Proprietary Tri-sgRNA library technology",
+                "desc": "Using our proprietary Tri-sgRNA library design strategy, each gene is targeted by multiple independent sgRNAs, improving perturbation reliability and statistical robustness.",
+                "sep": "　 "
+              },
+              {
+                "title": "Deep data mining",
+                "desc": "The bioinformatics team has multidisciplinary backgrounds in oncology, neuroscience, genetics, and developmental biology, capable of parsing causal relationships between genes and complex phenotypes from Perturb-seq data, delivering personalized in-depth mining beyond standard analysis reports.",
+                "sep": "　 "
+              }
+            ]
+          }
+        ],
+        "note": "Specific protocols require technical consultation to confirm."
+      },
+      {
+        "tab": "Pooled CRISPR Screening",
+        "image": {
+          "src": "/pooled-crispr-screening.webp",
+          "alt": "Pooled CRISPR Screening visualization"
+        },
+        "paragraphs": [
+          "Pooled CRISPR screening delivers a genome-wide or custom sgRNA library as a single \"pool\" into a Cas9-expressing cell population, where each sgRNA directs an independent gene perturbation in individual cells. After selective pressure (drug treatment, immune killing, nutrient deprivation, etc.), next-generation sequencing reads out sgRNA abundance changes — perturbations that confer a growth advantage lead to sgRNA enrichment, while deleterious ones cause depletion — thereby systematically identifying key candidate genes that drive the phenotype. This \"population-level parallel screening\" strategy answers the core question of \"which genes drive the phenotype\" with the most direct readout: changes in sgRNA abundance."
+        ],
+        "sections": [
+          {
+            "heading": "Applications",
+            "items": [
+              {
+                "title": "Drug Target Discovery & Validation",
+                "desc": "Screen essential genes for tumor cell proliferation and survival at whole-genome scale, providing candidate targets for drug development",
+                "sep": "　 "
+              },
+              {
+                "title": "Synthetic Lethality Screening",
+                "desc": "Large-scale screening of synthetic lethal interactions under specific genetic backgrounds (e.g., tumor driver mutations, tumor suppressor gene loss), identifying targets selectively lethal to mutant cells",
+                "sep": "　 "
+              },
+              {
+                "title": "Tumor Immunology Mechanism",
+                "desc": "Screen key genes regulating tumor cell sensitivity to immune killing (e.g., T cells, CAR-T, NK cells), and functional modules controlling immune checkpoint expression",
+                "sep": "　 "
+              },
+              {
+                "title": "Drug Resistance Mechanism",
+                "desc": "Screen gene perturbations conferring drug resistance under treatment conditions, dissect molecular pathways of acquired resistance, and inform combination therapy strategies",
+                "sep": "　 "
+              },
+              {
+                "title": "Viral & Infection Research",
+                "desc": "Screen key host factors required for viral entry, replication, and host cell defense, identifying potential targets for antiviral therapy",
+                "sep": "　 "
+              },
+              {
+                "title": "Cell State & Lineage Regulation",
+                "desc": "Screen key transcription factors and signaling pathway components regulating stem cell self-renewal, differentiation direction, and cellular reprogramming efficiency",
+                "sep": "　 "
+              }
+            ]
+          },
+          {
+            "heading": "Workflow",
+            "workflow": [
+              {
+                "title": "① Project Design",
+                "desc": "Define experimental plan based on research goals (whole-genome/custom library), cell model, screening mode (CRISPR KO / CRISPRa / CRISPRi, etc.), and phenotype endpoints"
+              },
+              {
+                "title": "② Pilot Experiment",
+                "desc": "Cas9 functional validation, drug selection concentration testing, infection efficiency testing, screening time window optimization, etc."
+              },
+              {
+                "title": "③ sgRNA Library Design",
+                "desc": "Design sgRNA library based on genomic databases and algorithms, covering whole-genome, sub-library, or custom gene sets"
+              },
+              {
+                "title": "④ Lentiviral Library Construction",
+                "desc": "Standardized library packaging, titer determination, and quality control, ensuring library coverage and uniformity"
+              },
+              {
+                "title": "⑤ Library Transduction & Selection",
+                "desc": "Optimize transduction conditions, control MOI to ensure single sgRNA per cell; apply selection pressure (drug / immune killing / nutrient deprivation, etc.) while maintaining library representation"
+              },
+              {
+                "title": "⑥ Genomic DNA Extraction & Enrichment",
+                "desc": "Extract genomic DNA from selection and control groups, PCR-amplify integrated sgRNA sequences"
+              },
+              {
+                "title": "⑦ NGS Sequencing",
+                "desc": "Standardized high-throughput sequencing, ensuring sufficient sequencing depth to cover library complexity"
+              },
+              {
+                "title": "⑧ Data Analysis & Visualization",
+                "desc": "sgRNA counting, enrichment/depletion analysis, gene-level ranking based on MAGeCK and other algorithms, output candidate gene list and visualization report"
+              }
+            ]
+          }
+        ],
+        "note": "Specific protocols require technical consultation to confirm."
+      },
+      {
+        "tab": "Arrayed CRISPR Screening",
+        "image": {
+          "src": "/arrayed-crispr-screening.webp",
+          "alt": "Arrayed CRISPR Screening visualization"
+        },
+        "paragraphs": [
+          "Pooled CRISPR screening efficiently identifies candidate genes through a \"population-level parallel\" approach, yet it relies on next-generation sequencing to read sgRNA abundance as an indirect readout, making it difficult to directly observe complex cellular phenotypes caused by individual gene perturbations — especially functional changes that do not directly affect cell proliferation or survival. Arrayed CRISPR screening adopts a complementary strategy: sgRNAs or sgRNA combinations targeting each gene are distributed in a \"one-gene-per-well\" format into individual wells of multi-well plates (96-well or 384-well plates), enabling gene perturbation and phenotype detection to be performed one by one under physically separated conditions.",
+          "The core advantage of this well-by-well approach is that the gene perturbation in each well is known and unique, so the phenotype readout can be directly attributed to the target gene in that well without the need for sequencing-based \"deconvolution.\" This allows Arrayed screening to be compatible with richer, higher-information phenotype detection methods — including high-content imaging, flow cytometry, real-time live-cell monitoring, and multi-parameter fluorescence analysis — thereby simultaneously acquiring multi-dimensional functional data in a single experiment."
+        ],
+        "sections": [
+          {
+            "heading": "Applications",
+            "items": [
+              {
+                "title": "Target Validation & Deep Functional Analysis",
+                "desc": "Independently validate Pooled screening candidate targets well-by-well, confirm causal relationships between gene perturbation and phenotype through multi-parameter detection, and rule out off-target effects and false positives",
+                "sep": "　 "
+              },
+              {
+                "title": "Post-Translational Modification & Signaling Pathway Analysis",
+                "desc": "Collect cell lysates well-by-well, detect changes in protein phosphorylation, acetylation, ubiquitination and other post-translational modifications via immunoblotting or mass spectrometry, and dissect the regulatory role of gene perturbation on intracellular signaling cascades",
+                "sep": "　 "
+              },
+              {
+                "title": "Cell Morphology & Subcellular Structure Analysis",
+                "desc": "Perform fine morphological analysis of gene-perturbed cells in individual wells using high-content imaging, including neurite outgrowth and branching, synapse formation, cytoskeletal arrangement, organelle distribution, and protein subcellular localization — suitable for neuroscience, developmental biology, and other research areas requiring high-resolution morphological readouts",
+                "sep": "　 "
+              },
+              {
+                "title": "Secretome & Immune Microenvironment Analysis",
+                "desc": "Collect cell culture supernatants well-by-well, quantitatively analyze changes in cytokines, chemokines, growth factors, and other secreted proteins via ELISA, Luminex, or multiplex detection platforms, and dissect the impact of gene perturbation on cell secretory function and microenvironment interactions",
+                "sep": "　 "
+              },
+              {
+                "title": "Drug Mechanism of Action & Resistance Research",
+                "desc": "Apply candidate drugs to gene-perturbed cells in individual wells, compare changes in drug response across perturbation states, and dissect drug action targets and resistance mechanisms",
+                "sep": "　 "
+              },
+              {
+                "title": "Virus-Host Interaction Validation",
+                "desc": "Validate functional conservation of virus host dependency factors and restriction factors identified from genome-wide screening across different viral strains and cell types in the Arrayed system",
+                "sep": "　 "
+              },
+              {
+                "title": "iPSC Differentiation & Disease Model Research",
+                "desc": "Perform iPSC differentiation towards target cell types in individual wells, analyze differentiation efficiency, cell morphology, and functional marker expression well-by-well using high-content imaging, and dissect key genes regulating cell fate decisions and disease phenotypes",
+                "sep": "　 "
+              }
+            ]
+          },
+          {
+            "heading": "Workflow",
+            "workflow": [
+              {
+                "title": "① Project Design",
+                "desc": "Define array scale and experimental plan based on research goals, cell model, perturbation mode, and endpoint phenotypes"
+              },
+              {
+                "title": "② sgRNA Design & Synthesis",
+                "desc": "Design sgRNA sequences targeting genes of interest based on genomic databases, provided as synthetic or arrayed library format"
+              },
+              {
+                "title": "③ Arrayed Library Preparation",
+                "desc": "Distribute sgRNAs in a one-gene-per-well format into multi-well plates, verify accuracy of each well through quality control"
+              },
+              {
+                "title": "④ Cell Seeding & Perturbation Delivery",
+                "desc": "Seed target cells onto arrayed plates, deliver sgRNAs via lentiviral transduction"
+              },
+              {
+                "title": "⑤ Phenotype Detection",
+                "desc": "Configure detection systems: high-content imaging, flow cytometry, cell viability assays, live-cell dynamic monitoring, etc."
+              },
+              {
+                "title": "⑥ Data Acquisition & Analysis",
+                "desc": "Acquire multi-parameter phenotype data, perform QC, normalization, clustering analysis, and functional annotation, output perturbation-phenotype association report"
+              }
+            ]
+          },
+          {
+            "heading": "Key Capabilities",
+            "items": [
+              {
+                "title": "Arrayed-Pooled Integrated Strategy",
+                "desc": "Seamlessly connect the genome-wide discovery power of Pooled screening with the multi-parameter validation capability of Arrayed screening. After the Pooled phase identifies candidate genes, they are directly transferred into the Arrayed system for independent validation and deep phenotypic analysis, forming a complete \"discovery — validation — mechanism\" closed loop.",
+                "sep": "　 "
+              },
+              {
+                "title": "Multi-Modal Phenotype Detection Platform",
+                "desc": "Integrate high-content imaging, flow cytometry, real-time live-cell monitoring, and other detection modalities, enabling simultaneous acquisition of morphological, functional, and molecular phenotype data across multiple dimensions for the same set of gene perturbations in a single experiment — reducing batch effects and improving data consistency.",
+                "sep": "　 "
+              },
+              {
+                "title": "Custom Arrayed Library Capability",
+                "desc": "Support flexible configuration of sub-libraries and custom gene sets, allowing selection of targeting scale (from a few to hundreds of genes) based on research needs, balancing experimental throughput and data depth.",
+                "sep": "　 "
+              }
+            ]
+          }
+        ],
+        "note": "Specific protocols require technical consultation to confirm."
+      }
+    ]
+  },
+  "cell-line": {
+    "header": {
+      "title": "Cell Line Engineering Service",
+      "subtitle": "Comprehensive gene regulation cell line construction services"
+    },
+    "intro": {
+      "heading": "Gene Editing Technologies",
+      "image": {
+        "src": "/cell-line-engineering-service.webp",
+        "alt": "Cell line engineering service"
+      },
+      "paragraphs": [
+        "The CRISPR/Cas9 system uses guide RNA (sgRNA) to direct the Cas9 nuclease to target specific genomic loci, generating DNA double-strand breaks that are then repaired through cellular DNA repair mechanisms — non-homologous end joining (NHEJ) or homology-directed repair (HDR) — enabling precise editing of target genes. Building upon this foundation, multiple derivative technologies have further expanded the application boundaries of gene editing:"
+      ],
+      "technologies": [
+        {
+          "title": "Transcriptional Regulation Systems (CRISPRa/CRISPRi)",
+          "desc": "Fusing catalytically dead Cas9 (dCas9) with transcriptional activation domains (e.g., VP64, p65) or transcriptional repression domains (e.g., KRAB), and targeting specific gene promoter regions under sgRNA guidance, enables reversible upregulation or downregulation of target gene expression without altering the genomic sequence itself."
+        },
+        {
+          "title": "Epigenome Editing Systems",
+          "desc": "Fusing dCas9 with epigenetic modifier enzymes such as DNMT3A or TET1 enables directed rewriting of DNA methylation or demethylation status at specific genomic regions, with heritable modification effects that persist through cell division."
+        },
+        {
+          "title": "Base Editors",
+          "desc": "By fusing cytosine or adenine deaminases with Cas9 nickase, precise single-base conversions are achieved without generating DNA double-strand breaks."
+        },
+        {
+          "title": "Prime Editors",
+          "desc": "By fusing reverse transcriptase with Cas9 nickase and combining with engineered pegRNA, precise replacement, insertion, or deletion of target sequences is achieved."
+        }
+      ]
+    },
+    "applications": {
+      "heading": "Gene-Edited Cell Lines & Applications",
+      "paragraphs": [
+        "Gene-edited cell lines are fundamental tools for functional genomics research. By introducing predefined genetic modifications into specific cell lines, researchers can dissect gene functions, screen drug targets, construct disease models, and evaluate the feasibility of gene therapy strategies under controlled genetic backgrounds."
+      ],
+      "items": [
+        {
+          "title": "Gene Function Research",
+          "desc": "Systematically dissect gene biological functions in specific cellular contexts, establishing genotype-phenotype causal associations.",
+          "sep": "　 "
+        },
+        {
+          "title": "Drug Target Discovery & Validation",
+          "desc": "Construct target validation cell models via gene knockout or regulation, evaluating the biological effects of target intervention.",
+          "sep": "　 "
+        },
+        {
+          "title": "Disease Model Construction",
+          "desc": "Introduce pathogenic mutations or key gene modifications to construct cell models for diseases such as cancer and genetic disorders.",
+          "sep": "　 "
+        },
+        {
+          "title": "Gene Therapy Strategy Evaluation",
+          "desc": "Evaluate the efficacy of gene editing or gene therapy strategies at the cellular level.",
+          "sep": "　 "
+        },
+        {
+          "title": "Synthetic Lethality Target Screening",
+          "desc": "Construct cell lines with specific gene deficiencies, providing experimental systems for synthetic lethality drug screening.",
+          "sep": "　 "
+        }
+      ]
+    },
+    "table": {
+      "heading": "Gene Regulation Types & Technical Services",
+      "rows": [
+        [
+          "Regulation Type",
+          "Technical Route",
+          "Delivery Standard",
+          "Delivery Cycle (Est.)"
+        ],
+        [
+          "Gene Knockout (KO)",
+          "CRISPR/Cas9 plasmid / lentivirus / RNP transduction",
+          "Monoclonal, Sanger sequencing confirmed frameshift / fragment deletion",
+          "8-14 weeks"
+        ],
+        [
+          "Endogenous Activation (CRISPRa)",
+          "dCas9-SAM system lentiviral transduction",
+          "Pooled clone, qPCR confirmed target gene transcriptional upregulation",
+          "8-12 weeks"
+        ],
+        [
+          "Endogenous Inhibition (CRISPRi)",
+          "dCas9-KRAB system lentiviral transduction",
+          "Pooled clone, qPCR confirmed target gene transcriptional downregulation",
+          "8-12 weeks"
+        ],
+        [
+          "Site-Directed Mutagenesis",
+          "HDR template + CRISPR knock-in strategy",
+          "Monoclonal, Sanger sequencing confirmed mutant sequence",
+          "12-20 weeks"
+        ],
+        [
+          "Site-Directed Methylation",
+          "dCas9-DNMT3A fusion system lentiviral transduction",
+          "Pooled clone, bisulfite sequencing confirmed methylation status",
+          "8-14 weeks"
+        ],
+        [
+          "Site-Directed Demethylation",
+          "dCas9-TET1 fusion system lentiviral transduction",
+          "Pooled clone, bisulfite测序 confirmed demethylation status",
+          "8-14 weeks"
+        ],
+        [
+          "Conventional Overexpression",
+          "Overexpression vector lentiviral transduction",
+          "Pooled clone, qPCR confirmed mRNA overexpression",
+          "6-10 weeks"
+        ],
+        [
+          "Conventional Knockdown",
+          "shRNA lentiviral transduction",
+          "Pooled clone, qPCR confirmed target mRNA knockdown level",
+          "6-10 weeks"
+        ]
+      ]
+    },
+    "workflow": {
+      "heading": "Workflow",
+      "steps": [
+        "Project Evaluation",
+        "Vector Design & Construction",
+        "Cell Transduction",
+        "Positive Cell Enrichment / Monoclonal Screening",
+        "Gene Editing Event Validation",
+        "Expansion & Quality Control",
+        "Delivery"
+      ]
+    },
+    "note": "Technical route feasibility depends on gene locus and cell type. Specific protocols require technical consultation to confirm."
+  },
+  "single-cell": {
+    "header": {
+      "title": "Single-Cell Sequencing",
+      "subtitle": "Multi-modal single-cell omics profiling services"
+    },
+    "intro": {
+      "heading": "Single-Cell Sequencing Technology",
+      "image": {
+        "src": "/single-cell-sequencing-service.webp",
+        "alt": "Single-cell sequencing service"
+      },
+      "paragraphs": [
+        "The cell is the core subject of biological research — the basic functional unit of life. For a long time, traditional sequencing technologies could only provide 'average' molecular readouts across cell populations, masking individual differences between cells. The emergence of single-cell sequencing technology has advanced biological research resolution to the true single-cell level, making it possible to systematically identify cell types, reconstruct differentiation trajectories, and capture dynamic transitions of cell states within complex tissues.",
+        "Starting from transcriptomic quantification, this technology has rapidly expanded into a panoramic observation system covering genomics, epigenomics, immune repertoire, and spatial information. Researchers can obtain multi-dimensional molecular information within the same experiment, understanding gene regulatory logic, immune response lineage structure, and cell interaction networks in disease microenvironments at the cellular scale.",
+        "Based on platforms including 10x Genomics and Miroculus, we provide single-cell sequencing services covering transcriptomics, epigenomics, and immune repertoire, encompassing the complete workflow from sample preparation and library construction to data analysis."
+      ]
+    },
+    "types": {
+      "heading": "Service Types",
+      "items": [
+        {
+          "title": "3' Gene Expression",
+          "desc": "Captures and sequences the 3' end of mRNA for whole-transcriptome gene expression quantification, applicable to cell clustering, cell type identification, differential expression analysis, and differentiation trajectory inference. Supports both single-cell (scRNA-seq) and single-nucleus (snRNA-seq) input modes, suitable for fresh samples and hard-to-dissociate tissue samples."
+        },
+        {
+          "title": "5' Gene Expression + Immune Repertoire",
+          "desc": "Simultaneously captures whole-transcriptome information and enriches full-length V(D)J sequences of T-cell receptors (TCR) and B-cell receptors (BCR) via 5' end capture, enabling concurrent analysis of gene expression profiles and immune receptor clonotypes within the same experiment. Applicable to T-cell/B-cell functional analysis in immunology research, vaccine response evaluation, and tumor immune microenvironment analysis."
+        },
+        {
+          "title": "ATAC-seq (Chromatin Accessibility)",
+          "desc": "Uses Tn5 transposase to preferentially insert sequencing adapters in open chromatin regions, generating genome-wide chromatin accessibility maps at single-cell resolution. Identifies regulatory elements (promoters, enhancers) and their open states across different cell types, applicable to transcriptional regulatory mechanism research and epigenetic analysis of cellular heterogeneity."
+        },
+        {
+          "title": "Multiome (Gene Expression + Chromatin Accessibility)",
+          "desc": "Simultaneously captures gene expression (mRNA) and chromatin accessibility (ATAC) data from the same single nucleus, enabling direct associative analysis between transcriptomic and epigenomic layers — establishing gene expression–chromatin state correspondence at single-cell resolution without the need for computational data integration or batch correction."
+        },
+        {
+          "title": "Surface Proteomics (Feature Barcoding)",
+          "desc": "Uses oligo-conjugated antibodies to simultaneously quantify dozens of cell surface proteins alongside single-cell transcriptome sequencing. Multi-modal data (transcriptome + proteome) enables more precise cell subpopulation delineation and functional state annotation."
+        }
+      ]
+    },
+    "applications": {
+      "heading": "Applications",
+      "items": [
+        {
+          "title": "Cell Atlas & Cellular Heterogeneity",
+          "desc": "Systematically identify cell types and subpopulations at the tissue or organ scale, constructing cell reference atlases under normal and disease states.",
+          "sep": "　 "
+        },
+        {
+          "title": "Tumor Microenvironment",
+          "desc": "Resolve functional states, clonal dynamics, and intercellular interaction networks of tumor-infiltrating immune cells, revealing the cellular basis of immune escape and therapeutic response.",
+          "sep": "　 "
+        },
+        {
+          "title": "Developmental Biology & Differentiation Trajectories",
+          "desc": "Track cell state transition pathways during stem cell differentiation, tissue regeneration, and organ development, identifying key transcriptional regulatory nodes.",
+          "sep": "　 "
+        },
+        {
+          "title": "Immune Repertoire & Vaccine Development",
+          "desc": "Analyze TCR/BCR clonal diversity and molecular features of antigen-specific immune responses, evaluating immunological effects of vaccines and immunotherapy strategies.",
+          "sep": "　 "
+        },
+        {
+          "title": "Drug Mechanism of Action & Resistance",
+          "desc": "Resolve transcriptional reprogramming of cell populations after drug treatment at single-cell resolution, identifying rare drug-resistant subpopulations and their molecular features.",
+          "sep": "　 "
+        },
+        {
+          "title": "Neuroscience",
+          "desc": "Resolve brain region-specific cell types, synaptic plasticity, and cell-selective vulnerability in neurodegenerative diseases.",
+          "sep": "　 "
+        }
+      ]
+    },
+    "workflow": {
+      "heading": "Workflow",
+      "steps": [
+        {
+          "title": "① Project Communication & Design",
+          "desc": "Define technical route (3'/5'/ATAC/Multiome, etc.) and experimental plan based on research objectives, sample type, and experimental requirements"
+        },
+        {
+          "title": "② Sample Preparation & QC",
+          "desc": "Prepare cell suspension (or isolate nuclei), assess cell viability, concentration, and purity, confirm library construction readiness"
+        },
+        {
+          "title": "③ Single-Cell Capture & Library Construction",
+          "desc": "Perform single-cell microfluidic droplet capture and barcode labeling on mainstream platforms, complete target library construction"
+        },
+        {
+          "title": "④ Library QC & Sequencing",
+          "desc": "Perform quantification and fragment distribution QC on constructed libraries, then conduct standardized high-throughput sequencing"
+        },
+        {
+          "title": "⑤ Data Analysis & Delivery",
+          "desc": "Complete the full analysis pipeline from raw data — QC, alignment, quantification, cell clustering, differential analysis, functional annotation, and visualization — delivering standardized data reports and raw data files"
+        }
+      ]
+    },
+    "capabilities": {
+      "heading": "Key Capabilities",
+      "items": [
+        {
+          "title": "Multi-Omics Coverage",
+          "desc": "Simultaneously supports transcriptomics, epigenomics, immune repertoire, and surface proteomics at the single-cell level. Cross-omic data association from the same batch of samples reduces batch effects.",
+          "sep": "　 "
+        },
+        {
+          "title": "Full-Workflow Experimental Support",
+          "desc": "Equipped with standard single-cell preprocessing and quality control workflows, supporting experimental protocol optimization for diverse sample types including solid tissues, blood, frozen samples, and nuclei.",
+          "sep": "　 "
+        },
+        {
+          "title": "Bioinformatics Analysis System",
+          "desc": "Analysis pipeline covers all key steps of single-cell data processing — from raw data QC and alignment, to dimensionality reduction clustering, differential expression analysis, enrichment analysis, pseudotime analysis, and cell communication analysis, outputting complete analysis and visualization results.",
+          "sep": "　 "
+        },
+        {
+          "title": "Customized Analysis Capability",
+          "desc": "Beyond standard delivery, personalized in-depth mining based on research needs, including but not limited to gene regulatory network inference, transcription factor activity analysis, and spatial mapping inference.",
+          "sep": "　 "
+        }
+      ]
+    },
+    "note": "Specific protocols require technical consultation to confirm."
+  },
+  "data-analysis": {
+    "header": {
+      "title": "Deep Omics Data Analysis",
+      "subtitle": "Bioinformatics analysis and visualization for single-cell multi-omics data"
+    },
+    "intro": {
+      "heading": "Data Analysis Service",
+      "image": {
+        "src": "/data-analysis-service.webp",
+        "alt": "Deep omics data analysis service"
+      },
+      "paragraphs": [
+        "Single-cell multi-omics technologies generate data characterized by high dimensionality, sparsity, and complexity. From raw sequencing data to interpretable biological discoveries, data analysis is the critical step that transforms data into insight.",
+        "We provide deep data analysis services covering single-cell transcriptomics, epigenomics, spatial transcriptomics, immune repertoire, and Perturb-seq. Our analysis pipelines adopt reproducible computational environments and widely validated tool ecosystems, centered on the core logic of 'quality control — quantification — dimensionality reduction — annotation — functional interpretation', ensuring reliability and traceability of results."
+      ]
+    },
+    "services": {
+      "heading": "Service Details",
+      "items": [
+        {
+          "title": "Single-Cell Transcriptomics Analysis",
+          "items": [
+            {
+              "title": "Data Preprocessing",
+              "desc": "Demultiplexing, alignment, quantification, and quality control of raw sequencing data to generate gene expression matrices",
+              "sep": " "
+            },
+            {
+              "title": "Dimensionality Reduction & Clustering",
+              "desc": "Cell population partitioning and visualization based on PCA, UMAP, and other algorithms",
+              "sep": " "
+            },
+            {
+              "title": "Differential Expression Analysis",
+              "desc": "Identification and statistical testing of differentially expressed genes across cell groups",
+              "sep": " "
+            },
+            {
+              "title": "Cell Type Annotation",
+              "desc": "Cell identity assignment based on known marker genes and reference datasets",
+              "sep": " "
+            },
+            {
+              "title": "Functional Enrichment Analysis",
+              "desc": "Pathway enrichment across multiple databases including GO, KEGG, Reactome, and MSigDB",
+              "sep": " "
+            },
+            {
+              "title": "Trajectory Inference",
+              "desc": "Pseudotime analysis to reconstruct cell differentiation pathways and transcriptional dynamics",
+              "sep": " "
+            },
+            {
+              "title": "Cell-Cell Communication Analysis",
+              "desc": "Construction and quantitative evaluation of ligand-receptor interaction networks",
+              "sep": " "
+            },
+            {
+              "title": "Gene Set Scoring",
+              "desc": "Pathway activity assessment using AUCell, AddModuleScore, and other methods",
+              "sep": " "
+            }
+          ]
+        },
+        {
+          "title": "Single-Cell Epigenomics Analysis",
+          "items": [
+            {
+              "text": "scATAC-seq data preprocessing and peak calling"
+            },
+            {
+              "text": "Chromatin accessibility profiling and motif enrichment analysis"
+            },
+            {
+              "text": "Joint analysis of single-cell multi-omics data (transcriptome + epigenome)"
+            }
+          ]
+        },
+        {
+          "title": "Spatial Omics Data Analysis",
+          "items": [
+            {
+              "text": "Expression mapping and visualization of spatial transcriptomics data"
+            },
+            {
+              "text": "Spatial domain segmentation and tissue microenvironment characterization"
+            },
+            {
+              "text": "Spatially variable gene identification"
+            },
+            {
+              "text": "Spatial-single-cell data integration and mapping"
+            }
+          ]
+        },
+        {
+          "title": "Immune Repertoire Analysis",
+          "items": [
+            {
+              "text": "Single-cell TCR/BCR repertoire assembly and clonotype identification"
+            },
+            {
+              "text": "Immune cell clonality assessment and diversity analysis"
+            },
+            {
+              "text": "Antigen-specific enriched clonotype tracking"
+            }
+          ]
+        },
+        {
+          "title": "Perturb-seq Data Analysis",
+          "items": [
+            {
+              "text": "sgRNA detection, quantification, and gene assignment"
+            },
+            {
+              "text": "Single perturbation vs. co-perturbation distinction and filtering"
+            },
+            {
+              "text": "Perturbation efficiency evaluation and effective perturbation cell selection"
+            },
+            {
+              "text": "Gene perturbation–transcriptomic phenotype association analysis"
+            },
+            {
+              "text": "Genetic interaction inference for multiplex perturbations"
+            },
+            {
+              "text": "Gene functional clustering and pathway mapping based on perturbation effects"
+            }
+          ]
+        },
+        {
+          "title": "Multi-Omics Data Integration Analysis",
+          "items": [
+            {
+              "text": "Cross-batch data correction and integration (Harmony, Seurat RPCA, scVI, etc.)"
+            },
+            {
+              "text": "Multi-omics molecular subtype discovery"
+            },
+            {
+              "text": "Gene regulatory network inference"
+            },
+            {
+              "text": "Genotype-phenotype association analysis"
+            },
+            {
+              "text": "Predictive model construction using machine learning methods"
+            }
+          ]
+        }
+      ]
+    },
+    "delivery": {
+      "heading": "Delivery Standards",
+      "items": [
+        {
+          "title": "Data Delivery",
+          "desc": "Structured data tables including expression matrices, clustering results, differential analysis results, enrichment analysis results, etc.",
+          "sep": "　 "
+        },
+        {
+          "title": "Visualization Delivery",
+          "desc": "Standard figures including UMAP/t-SNE clustering plots, heatmaps, violin plots, bubble plots, feature plots, pseudotime trajectory plots, etc.",
+          "sep": "　 "
+        },
+        {
+          "title": "Analysis Report",
+          "desc": "Method parameters and environment configuration documentation, result interpretation guidelines",
+          "sep": "　 "
+        },
+        {
+          "title": "Specialized Support",
+          "desc": "Discussion of analysis results in the context of research objectives and recommendations for next steps",
+          "sep": "　 "
+        }
+      ]
+    },
+    "workflow": {
+      "heading": "Analysis Pipeline",
+      "steps": [
+        "Raw Data",
+        "QC & Preprocessing",
+        "Quantification & Normalization",
+        "Dimensionality Reduction & Clustering",
+        "Differential Analysis",
+        "Functional Annotation",
+        "Multi-Omics Integration",
+        "Visualization & Delivery"
+      ]
+    },
+    "collaboration": {
+      "heading": "Project Collaboration Process",
+      "items": [
+        {
+          "title": "Requirement Discussion",
+          "desc": "Evaluate research objectives and sample characteristics, confirm analysis plan and technical route",
+          "sep": "　 "
+        },
+        {
+          "title": "Plan Confirmation",
+          "desc": "Define analysis scope, deliverables list, and milestones",
+          "sep": "　 "
+        },
+        {
+          "title": "Data Analysis",
+          "desc": "Execute analysis following standardized pipeline, provide periodic feedback on key results",
+          "sep": "　 "
+        },
+        {
+          "title": "Delivery & Interpretation",
+          "desc": "Deliver complete datasets and analysis reports, provide result interpretation assistance",
+          "sep": "　 "
+        }
+      ],
+      "note": "Customized analysis plans available upon request."
+    },
+    "note": ""
+  }
+}

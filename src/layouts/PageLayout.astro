@@ -1,29 +1,32 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import PageHero from "../components/common/PageHero.astro";
 import type { Locale } from "../i18n/config";
 
 interface Props {
   lang: Locale;
   title: string;
   description: string;
+  keywords: string;
   pageTitle: string;
   pageSubtitle?: string;
-  ogImage?: string;
-  canonicalUrl?: string;
-  schemaOrg?: { type: string; data: Record<string, unknown> };
+  canonicalPath?: string;
+  schemas?: Record<string, unknown>[];
 }
 
-const { lang, title, description, pageTitle, pageSubtitle, ogImage, canonicalUrl, schemaOrg } = Astro.props;
+const { lang, title, description, keywords, pageTitle, pageSubtitle, canonicalPath, schemas } = Astro.props;
 ---
 
-<BaseLayout lang={lang} title={title} description={description} ogImage={ogImage} canonicalUrl={canonicalUrl} schemaOrg={schemaOrg}>
-  <section class="py-16 md:py-24 bg-bg-card">
-    <div class="container-content">
-      <h1 class="text-3xl md:text-4xl font-semibold tracking-wide">{pageTitle}</h1>
-      {pageSubtitle && <p class="mt-4 text-text-secondary text-lg">{pageSubtitle}</p>}
-    </div>
-  </section>
-  <div class="container-content pb-24">
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonicalPath={canonicalPath}
+  schemas={schemas}
+>
+  <PageHero title={pageTitle} subtitle={pageSubtitle} />
+  <div class="container-content pt-12 pb-24">
     <slot />
   </div>
 </BaseLayout>

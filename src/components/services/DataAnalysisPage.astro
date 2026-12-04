@@ -1,0 +1,94 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import ContentBlock from "../common/ContentBlock.astro";
+import BulletList from "../common/BulletList.astro";
+import Workflow from "../common/Workflow.astro";
+import { getSiteContent } from "../../data/content";
+import { pageSEO } from "../../data/seo";
+import { breadcrumbSchema, serviceSchema } from "../../data/schema";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const seo = pageSEO["data-analysis"];
+const data = getSiteContent(lang)["data-analysis"];
+const homeLabel = lang === "zh" ? "首页" : "Home";
+const servicesLabel = lang === "zh" ? "技术服务" : "Services";
+const schemaDescription =
+  lang === "zh"
+    ? "从原始数据处理到生物学洞察提取的完整单细胞多组学数据生信分析流程。"
+    : "Complete bioinformatics pipeline from raw data processing to biological insight extraction for single-cell multi-omics datasets.";
+---
+
+<PageLayout
+  lang={lang}
+  title={seo.title[lang]}
+  description={seo.description[lang]}
+  keywords={seo.keywords[lang]}
+  canonicalPath={seo.path}
+  pageTitle={data.header.title}
+  pageSubtitle={data.header.subtitle}
+  schemas={[
+    serviceSchema({
+      lang,
+      name: data.header.title,
+      description: schemaDescription,
+      path: seo.path,
+    }),
+    breadcrumbSchema(lang, [
+      { name: homeLabel, path: lang === "zh" ? "/" : "/en/" },
+      { name: servicesLabel, path: seo.path },
+      { name: data.header.title, path: seo.path },
+    ]),
+  ]}
+>
+  <div>
+    <div>
+      <div class="mb-8 mt-4">
+        <div class="float-right ml-4 mb-4 max-w-[600px]">
+          <img
+            src={data.intro.image.src}
+            alt={data.intro.image.alt}
+            class="w-full h-auto object-contain rounded-lg"
+          />
+        </div>
+        <h3 class="text-base font-semibold tracking-wide text-accent mb-2">{data.intro.heading}</h3>
+        {data.intro.paragraphs.map((paragraph) => (
+          <p class="text-text-secondary text-sm leading-relaxed mb-4 text-justify">{paragraph}</p>
+        ))}
+        <div class="clear-both"></div>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-base font-semibold tracking-wide text-accent mb-4">{data.services.heading}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {data.services.items.map((card) => (
+            <div class="service-card group relative overflow-hidden bg-bg-card border border-border rounded-lg p-6 transition-[max-height,box-shadow] duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] max-h-[200px] hover:max-h-[600px] hover:shadow-[0_8px_30px_rgb(var(--color-accent)/0.08)]">
+              <h4 class="text-sm font-semibold tracking-wide text-text-primary mb-3 flex items-center gap-2">
+                <span class="w-2 h-2 bg-accent rounded-sm flex-shrink-0"></span>{card.title}
+              </h4>
+              <BulletList items={card.items} lang={lang} spacing="1.5" variant="compact" />
+              <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-bg-card to-transparent transition-opacity duration-300 group-hover:opacity-0 rounded-b-lg"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <ContentBlock heading={data.delivery.heading} headingMb="3" class="mb-8">
+        <BulletList items={data.delivery.items} lang={lang} spacing="2" />
+      </ContentBlock>
+
+      <ContentBlock heading={data.workflow.heading} headingMb="4" class="mb-8">
+        <Workflow steps={data.workflow.steps} variant="wrap" />
+      </ContentBlock>
+
+      <ContentBlock heading={data.collaboration.heading} headingMb="3" class="mb-6">
+        <BulletList items={data.collaboration.items} lang={lang} spacing="2" />
+        <p class="mt-3 text-text-secondary text-sm">{data.collaboration.note}</p>
+      </ContentBlock>
+    </div>
+  </div>
+</PageLayout>

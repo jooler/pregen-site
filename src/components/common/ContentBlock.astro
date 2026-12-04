@@ -1,0 +1,16 @@
+---
+interface Props {
+  heading: string;
+  class?: string;
+  headingMb?: "2" | "3" | "4";
+  itemprop?: string;
+}
+
+const { heading, class: className = "mb-6", headingMb = "2", itemprop } = Astro.props;
+const headingClass = headingMb === "4" ? "mb-4" : headingMb === "3" ? "mb-3" : "mb-2";
+---
+
+<div class={className}>
+  <h3 class={`text-base font-semibold tracking-wide text-accent ${headingClass}`} itemprop={itemprop}>{heading}</h3>
+  <slot />
+</div>

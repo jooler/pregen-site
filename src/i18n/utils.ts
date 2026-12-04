@@ -1,54 +1,57 @@
 import type { Locale } from "./config";
-import en from "./ui/en";
-import zh from "./ui/zh";
-
-const translations = { en, zh } as const;
 
 export type BilingualText = { en: string; zh: string };
 export type BilingualHref = { en: string; zh: string };
 export type BilingualArray = { en: string[]; zh: string[] };
 
 /**
- * Extract locale from URL pathname (e.g., /en/about → "en")
+ * Extract locale from URL pathname. Chinese is the default locale and has no
+ * URL prefix; English pages live under /en/.
  */
 export function getLangFromUrl(url: URL): Locale {
-  const [, lang] = url.pathname.split("/");
-  if (lang === "zh" || lang === "en") return lang;
-  return "en";
+  return url.pathname === "/en" || url.pathname.startsWith("/en/") ? "en" : "zh";
 }
 
 /**
- * Get a UI string by key and locale
- */
-export function t(key: string, lang: Locale): string {
-  return translations[lang]?.[key as keyof typeof en] ?? key;
-}
-
-/**
- * Resolve a bilingual text field to the current locale
+ * Resolve a bilingual text field to the current locale.
  */
 export function localized(data: BilingualText, lang: Locale): string {
   return data[lang];
 }
 
 /**
- * Resolve a bilingual array field to the current locale
+ * Resolve a bilingual array field to the current locale.
  */
 export function localizedArray(data: BilingualArray, lang: Locale): string[] {
   return data[lang];
 }
 
 /**
- * Get the alternate-language URL by swapping /en/ ↔ /zh/
+ * Convert a locale-neutral path (e.g. /contact/) to its localized URL.
  */
-export function getAlternateUrl(url: URL, targetLang: Locale): string {
-  const pathParts = url.pathname.split("/");
-  pathParts[1] = targetLang;
-  return pathParts.join("/");
+export function getLocalizedPath(path: string, lang: Locale): string {
+  const clean = "/" + path.replace(/^\/+|\/+$/g, "");
+  if (clean === "/") return lang === "zh" ? "/" : "/en/";
+  return lang === "zh" ? `${clean}/` : `/en${clean}/`;
 }
 
 /**
- * Get a localized href from a BilingualHref object
+ * Strip the locale prefix from a pathname to get the locale-neutral path.
+ */
+export function stripLocalePrefix(pathname: string): string {
+  const stripped = pathname.replace(/^\/en(?=\/|$)/, "");
+  return stripped || "/";
+}
+
+/**
+ * Get the alternate-language URL for the current page.
+ */
+export function getAlternateUrl(url: URL, targetLang: Locale): string {
+  return getLocalizedPath(stripLocalePrefix(url.pathname), targetLang);
+}
+
+/**
+ * Get a localized href from a BilingualHref object.
  */
 export function localizedHref(data: BilingualHref, lang: Locale): string {
   return data[lang];

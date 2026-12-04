@@ -1,0 +1,63 @@
+---
+interface Props {
+  rows: readonly (readonly string[])[];
+  variant?: "wide" | "auto";
+}
+
+const { rows, variant = "wide" } = Astro.props;
+const [head, ...body] = rows;
+const pad = variant === "auto" ? "py-3" : "py-4";
+const tableClass =
+  variant === "auto"
+    ? "text-sm border-collapse"
+    : "w-full text-sm";
+const tableStyle = variant === "auto" ? "width: auto;" : undefined;
+
+function headClass(index: number, total: number) {
+  const extra =
+    variant === "auto"
+      ? index === 0 || index === total - 1
+        ? " whitespace-nowrap"
+        : ""
+      : index === total - 1
+        ? " whitespace-nowrap"
+        : "";
+  return `${pad} px-4 text-left font-semibold tracking-wide text-text-primary${extra}`;
+}
+
+function cellClass(index: number, total: number) {
+  if (index === 0) {
+    return `${pad} px-4 font-medium text-text-primary whitespace-nowrap`;
+  }
+  const extra =
+    variant === "auto"
+      ? index === total - 1
+        ? " whitespace-nowrap"
+        : ""
+      : index === total - 1
+        ? " whitespace-nowrap"
+        : "";
+  return `${pad} px-4 text-text-secondary${extra}`;
+}
+---
+
+<div class="overflow-x-auto">
+  <table class={tableClass} style={tableStyle}>
+    <thead>
+      <tr class="border-b border-border">
+        {head.map((cell, i) => (
+          <th class={headClass(i, head.length)}>{cell}</th>
+        ))}
+      </tr>
+    </thead>
+    <tbody>
+      {body.map((row) => (
+        <tr class="border-b border-border/50 hover:bg-bg-card-hover transition-colors">
+          {row.map((cell, i) => (
+            <td class={cellClass(i, row.length)}>{cell}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

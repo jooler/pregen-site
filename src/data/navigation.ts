@@ -1,86 +1,77 @@
-import type { BilingualText, BilingualHref } from "../i18n/utils";
+import type { BilingualText } from "../i18n/utils";
+
+export interface NavChild {
+  key: string;
+  label: BilingualText;
+  href?: BilingualText;
+}
 
 export interface NavItem {
   key: string;
   label: BilingualText;
-  href: BilingualHref;
-  children?: NavItem[];
+  href?: BilingualText;
+  children?: NavChild[];
 }
 
 export const mainNav: NavItem[] = [
   {
     key: "services",
-    label: { en: "Services", zh: "技术服务" },
-    href: { en: "/en/services/crispr-screening/", zh: "/zh/services/crispr-screening/" },
+    label: { zh: "技术服务", en: "Services" },
     children: [
       {
         key: "crispr-screening",
-        label: { en: "CRISPR Screening", zh: "CRISPR筛选" },
-        href: { en: "/en/services/crispr-screening/", zh: "/zh/services/crispr-screening/" },
+        label: { zh: "CRISPR筛选服务", en: "CRISPR Screening Service" },
+        href: { zh: "/services/crispr-screening/", en: "/en/services/crispr-screening/" },
       },
       {
         key: "cell-line-engineering",
-        label: { en: "Cell Line Engineering", zh: "基因编辑细胞株构建" },
-        href: { en: "/en/services/cell-line-engineering/", zh: "/zh/services/cell-line-engineering/" },
+        label: { zh: "细胞株构建服务", en: "Cell Line Engineering Service" },
+        href: { zh: "/services/cell-line-engineering/", en: "/en/services/cell-line-engineering/" },
       },
       {
         key: "single-cell-sequencing",
-        label: { en: "Single-Cell Sequencing", zh: "单细胞测序服务" },
-        href: { en: "/en/services/single-cell-sequencing/", zh: "/zh/services/single-cell-sequencing/" },
+        label: { zh: "单细胞测序服务", en: "Single-Cell Sequencing" },
+        href: { zh: "/services/single-cell-sequencing/", en: "/en/services/single-cell-sequencing/" },
       },
       {
         key: "data-analysis",
-        label: { en: "Data Analysis", zh: "数据分析服务" },
-        href: { en: "/en/services/data-analysis/", zh: "/zh/services/data-analysis/" },
+        label: { zh: "深度组学数据分析服务", en: "Deep Omics Data Analysis" },
+        href: { zh: "/services/data-analysis/", en: "/en/services/data-analysis/" },
       },
     ],
   },
   {
     key: "products",
-    label: { en: "Products", zh: "产品中心" },
-    href: { en: "/en/products/", zh: "/zh/products/" },
+    label: { zh: "产品中心", en: "Products" },
+    children: [
+      {
+        key: "gene-editing-kits",
+        label: { zh: "基因编辑试剂盒", en: "Gene Editing Kits" },
+        href: { zh: "/products/gene-editing-kits/", en: "/en/products/gene-editing-kits/" },
+      },
+      {
+        key: "sgrna-libraries",
+        label: { zh: "sgRNA文库", en: "sgRNA Libraries" },
+      },
+      {
+        key: "cell-lines",
+        label: { zh: "细胞株", en: "Cell Lines" },
+      },
+    ],
   },
   {
-    key: "resources",
-    label: { en: "Tech Resources", zh: "技术资源" },
-    href: { en: "/en/resources/", zh: "/zh/resources/" },
+    key: "ai-software",
+    label: { zh: "AI软件", en: "AI Software" },
+    href: { zh: "/products/", en: "/en/products/" },
   },
   {
-    key: "news",
-    label: { en: "News", zh: "新闻" },
-    href: { en: "/en/news/", zh: "/zh/news/" },
-  },
-  {
-    key: "contact",
-    label: { en: "Contact", zh: "联系我们" },
-    href: { en: "/en/contact/", zh: "/zh/contact/" },
-  },
-];
-
-export const footerNav: NavItem[] = [
-  {
-    key: "services",
-    label: { en: "Services", zh: "技术服务" },
-    href: { en: "/en/services/crispr-screening/", zh: "/zh/services/crispr-screening/" },
-  },
-  {
-    key: "products",
-    label: { en: "Products", zh: "产品中心" },
-    href: { en: "/en/products/", zh: "/zh/products/" },
-  },
-  {
-    key: "resources",
-    label: { en: "Tech Resources", zh: "技术资源" },
-    href: { en: "/en/resources/", zh: "/zh/resources/" },
-  },
-  {
-    key: "news",
-    label: { en: "News", zh: "新闻" },
-    href: { en: "/en/news/", zh: "/zh/news/" },
+    key: "company-news",
+    label: { zh: "企业资讯", en: "Company News" },
+    href: { zh: "/company-news/", en: "/en/company-news/" },
   },
   {
     key: "contact",
-    label: { en: "Contact", zh: "联系我们" },
-    href: { en: "/en/contact/", zh: "/zh/contact/" },
+    label: { zh: "联系我们", en: "Contact" },
+    href: { zh: "/contact/", en: "/en/contact/" },
   },
 ];

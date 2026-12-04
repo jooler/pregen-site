@@ -1,0 +1,93 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import ContentBlock from "../common/ContentBlock.astro";
+import BulletList from "../common/BulletList.astro";
+import Workflow from "../common/Workflow.astro";
+import { getSiteContent } from "../../data/content";
+import { pageSEO } from "../../data/seo";
+import { breadcrumbSchema, serviceSchema } from "../../data/schema";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const seo = pageSEO["single-cell-sequencing"];
+const data = getSiteContent(lang)["single-cell"];
+const homeLabel = lang === "zh" ? "首页" : "Home";
+const servicesLabel = lang === "zh" ? "技术服务" : "Services";
+const schemaDescription =
+  lang === "zh"
+    ? "基于10x Genomics平台的3'/5'转录组、免疫组库、ATAC-seq单细胞测序服务。"
+    : "3'/5' transcriptome, immune repertoire, and ATAC-seq single-cell sequencing services on 10x Genomics platform.";
+---
+
+<PageLayout
+  lang={lang}
+  title={seo.title[lang]}
+  description={seo.description[lang]}
+  keywords={seo.keywords[lang]}
+  canonicalPath={seo.path}
+  pageTitle={data.header.title}
+  pageSubtitle={data.header.subtitle}
+  schemas={[
+    serviceSchema({
+      lang,
+      name: data.header.title,
+      description: schemaDescription,
+      path: seo.path,
+    }),
+    breadcrumbSchema(lang, [
+      { name: homeLabel, path: lang === "zh" ? "/" : "/en/" },
+      { name: servicesLabel, path: seo.path },
+      { name: data.header.title, path: seo.path },
+    ]),
+  ]}
+>
+  <div>
+    <div>
+      <div class="mb-8 mt-4">
+        <div class="float-right ml-6 mb-4 max-w-[480px]">
+          <img
+            src={data.intro.image.src}
+            alt={data.intro.image.alt}
+            class="w-full h-auto object-contain rounded-lg"
+          />
+        </div>
+        <h3 class="text-base font-semibold tracking-wide text-accent mb-2">{data.intro.heading}</h3>
+        {data.intro.paragraphs.map((paragraph) => (
+          <p class="text-text-secondary text-sm leading-relaxed mb-4 text-justify">{paragraph}</p>
+        ))}
+        <div class="clear-both"></div>
+      </div>
+
+      <div class="mb-8">
+        <h3 class="text-base font-semibold tracking-wide text-accent mb-2">{data.types.heading}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {data.types.items.map((item) => (
+            <div class="bg-bg-card border border-border rounded-lg p-6 card-lift">
+              <h3 class="text-sm font-semibold tracking-wide text-text-primary mb-2 flex items-center gap-2">
+                <span class="w-2 h-2 bg-accent rounded-sm flex-shrink-0"></span>{item.title}
+              </h3>
+              <p class="text-text-secondary text-sm leading-relaxed text-justify">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <ContentBlock heading={data.applications.heading} headingMb="2">
+        <BulletList items={data.applications.items} lang={lang} spacing="2" />
+      </ContentBlock>
+
+      <ContentBlock heading={data.workflow.heading} headingMb="4">
+        <Workflow steps={data.workflow.steps} variant="detailed" />
+      </ContentBlock>
+
+      <ContentBlock heading={data.capabilities.heading} headingMb="2">
+        <BulletList items={data.capabilities.items} lang={lang} spacing="2" />
+      </ContentBlock>
+    </div>
+    <p class="mt-6 text-text-secondary/60 text-xs">{data.note}</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,108 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import TabBar from "../common/TabBar.astro";
+import ContentBlock from "../common/ContentBlock.astro";
+import BulletList from "../common/BulletList.astro";
+import DataTable from "../common/DataTable.astro";
+import Workflow from "../common/Workflow.astro";
+import { getSiteContent } from "../../data/content";
+import { pageSEO } from "../../data/seo";
+import { breadcrumbSchema, productItemListSchema } from "../../data/schema";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const seo = pageSEO["gene-editing-kits"];
+const data = getSiteContent(lang)["gene-kits"];
+const tabKeys = ["knockout-kit", "mutation-kit"];
+const homeLabel = lang === "zh" ? "首页" : "Home";
+const productsLabel = lang === "zh" ? "产品中心" : "Products";
+
+const products = data.kits.map((kit) => ({
+  name: kit.tab,
+  description: kit.paragraphs.join(" "),
+}));
+
+function isCompactList(heading: string) {
+  return !/特点|Features/i.test(heading);
+}
+---
+
+<PageLayout
+  lang={lang}
+  title={seo.title[lang]}
+  description={seo.description[lang]}
+  keywords={seo.keywords[lang]}
+  canonicalPath={seo.path}
+  pageTitle={data.header.title}
+  pageSubtitle={data.header.subtitle}
+  schemas={[
+    productItemListSchema(lang, data.header.title, products),
+    breadcrumbSchema(lang, [
+      { name: homeLabel, path: lang === "zh" ? "/" : "/en/" },
+      { name: productsLabel, path: lang === "zh" ? "/products/" : "/en/products/" },
+      { name: data.header.title, path: seo.path },
+    ]),
+  ]}
+>
+  <div>
+    <TabBar
+      group="gene-editing-kits"
+      id="tab-bar-gene-editing-kits"
+      items={data.kits.map((kit, i) => ({ key: tabKeys[i], label: kit.tab }))}
+    />
+
+    {data.kits.map((kit, kitIndex) => (
+      <div
+        data-tab-content-group="gene-editing-kits"
+        data-tab-content-key={tabKeys[kitIndex]}
+        class={kitIndex === 0 ? "" : "hidden"}
+      >
+        <div>
+          {kit.image && (
+            <img
+              src={kit.image.src}
+              alt={kit.image.alt}
+              width="600"
+              height="400"
+              class="w-full max-w-[480px] h-auto object-contain rounded float-right ml-6 mb-4"
+              loading="lazy"
+            />
+          )}
+          {kit.paragraphs.map((paragraph) => (
+            <p class="text-text-secondary text-sm leading-relaxed mb-4 text-justify">{paragraph}</p>
+          ))}
+          {kit.sections.map((section, sectionIndex) => (
+            <>
+              {"items" in section && section.items && (
+                <ContentBlock heading={section.heading} headingMb="2">
+                  <BulletList
+                    items={section.items}
+                    lang={lang}
+                    spacing={isCompactList(section.heading) ? "1.5" : "2"}
+                    justify={!isCompactList(section.heading)}
+                  />
+                </ContentBlock>
+              )}
+              {"table" in section && section.table && (
+                <ContentBlock heading={section.heading} headingMb="4">
+                  <DataTable rows={section.table} variant="auto" />
+                </ContentBlock>
+              )}
+              {"workflow" in section && section.workflow && (
+                <ContentBlock heading={section.heading} headingMb="4">
+                  <Workflow steps={section.workflow} variant="detailed" />
+                </ContentBlock>
+              )}
+              {sectionIndex === 1 && <div class="clear-both"></div>}
+            </>
+          ))}
+        </div>
+        <p class="mt-6 text-text-secondary/60 text-xs">{kit.note}</p>
+      </div>
+    ))}
+  </div>
+</PageLayout>

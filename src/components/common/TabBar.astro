@@ -1,0 +1,55 @@
+---
+export interface TabItem {
+  key: string;
+  label: string;
+}
+
+interface Props {
+  group: string;
+  items: readonly TabItem[];
+  id?: string;
+}
+
+const { group, items, id } = Astro.props;
+---
+
+<div class="flex gap-0 border-b border-border mb-8" id={id}>
+  {items.map((item, i) => (
+    <button
+      data-tab-key={item.key}
+      data-tab-group={group}
+      class:list={[
+        "px-6 py-3 text-sm font-medium tracking-wide transition-colors border-b-2 -mb-[2px]",
+        i === 0
+          ? "tab-active text-accent border-accent"
+          : "text-text-secondary border-transparent hover:text-text-primary",
+      ]}
+    >
+      {item.label}
+    </button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-tab-key]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-tab-key");
+      const group = tab.getAttribute("data-tab-group");
+      if (!key || !group) return;
+
+      document.querySelectorAll<HTMLElement>(`[data-tab-group="${group}"]`).forEach((item) => {
+        item.classList.remove("tab-active", "text-accent", "border-accent");
+        item.classList.add("text-text-secondary", "border-transparent");
+      });
+      tab.classList.remove("text-text-secondary", "border-transparent");
+      tab.classList.add("tab-active", "text-accent", "border-accent");
+
+      document.querySelectorAll<HTMLElement>(`[data-tab-content-group="${group}"]`).forEach((panel) => {
+        panel.classList.add("hidden");
+      });
+      document
+        .querySelector<HTMLElement>(`[data-tab-content-key="${key}"][data-tab-content-group="${group}"]`)
+        ?.classList.remove("hidden");
+    });
+  });
+</script>

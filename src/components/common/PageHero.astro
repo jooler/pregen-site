@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<section class="py-16 md:py-24 bg-bg-card">
+  <div class="container-content">
+    <h1 class="text-3xl md:text-4xl font-semibold tracking-wide">{title}</h1>
+    {subtitle && <p class="mt-4 text-text-secondary text-sm">{subtitle}</p>}
+  </div>
+</section>

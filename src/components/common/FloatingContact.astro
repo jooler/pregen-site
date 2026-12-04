@@ -1,0 +1,134 @@
+---
+---
+
+<div class="floating-contact">
+  <!-- 触发按钮 -->
+  <button class="floating-contact-trigger" aria-label="联系客服" type="button">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+  <!-- 悬停弹出的二维码面板 -->
+  <div class="floating-contact-panel">
+    <div class="floating-contact-content">
+      <img src="/qr-sales-inquiry.webp" alt="销售咨询二维码" class="floating-contact-qr" loading="lazy" />
+      <span class="floating-contact-text">扫码咨询销售</span>
+    </div>
+    <!-- 小三角箭头 -->
+    <div class="floating-contact-arrow"></div>
+  </div>
+</div>
+
+<style>
+  .floating-contact {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 6rem;
+    z-index: 40;
+  }
+  .floating-contact-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background-color: rgb(var(--color-accent));
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgb(var(--color-accent) / 0.3);
+    transition:
+      transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .floating-contact-trigger:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgb(var(--color-accent) / 0.4);
+  }
+  .floating-contact-panel {
+    position: absolute;
+    right: 4.5rem;
+    bottom: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition:
+      opacity 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      visibility 0.3s;
+    pointer-events: none;
+  }
+  .floating-contact:hover .floating-contact-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+  .floating-contact-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: rgb(var(--color-bg-card));
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 30px #0000001f;
+    border: 1px solid rgb(var(--color-border));
+  }
+  .floating-contact-qr {
+    width: 220px !important;
+    height: 220px !important;
+    max-width: none !important;
+    display: block;
+    object-fit: contain;
+    border-radius: 0.5rem;
+  }
+  .floating-contact-text {
+    margin-top: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgb(var(--color-text-secondary));
+    white-space: nowrap;
+  }
+  .floating-contact-arrow {
+    position: absolute;
+    right: -8px;
+    bottom: 1.25rem;
+    width: 0;
+    height: 0;
+    border-left: 8px solid rgb(var(--color-bg-card));
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+  }
+  @media (max-width: 640px) {
+    .floating-contact {
+      right: 1rem;
+      bottom: 5rem;
+    }
+    .floating-contact-trigger {
+      width: 3rem;
+      height: 3rem;
+    }
+    .floating-contact-trigger svg {
+      width: 20px;
+      height: 20px;
+    }
+    .floating-contact-panel {
+      right: 4rem;
+    }
+    .floating-contact-qr {
+      width: 180px !important;
+      height: 180px !important;
+    }
+  }
+</style>

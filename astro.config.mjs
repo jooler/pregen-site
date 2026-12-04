@@ -3,25 +3,26 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   output: "static",
-  site: "https://www.example.com",
+  site: "https://pregen.cn",
   trailingSlash: "always",
   i18n: {
-    locales: ["en", "zh"],
-    defaultLocale: "en",
+    locales: ["zh", "en"],
+    defaultLocale: "zh",
     routing: {
-      prefixDefaultLocale: true,
-      redirectToDefaultLocale: true,
+      prefixDefaultLocale: false,
+      redirectToDefaultLocale: false,
     },
   },
   integrations: [
     sitemap({
       i18n: {
-        defaultLocale: "en",
+        defaultLocale: "zh",
         locales: {
-          en: "en",
           zh: "zh",
+          en: "en",
         },
       },
+      filter: (page) => !new URL(page).pathname.startsWith("/zh/"),
     }),
   ],
 });

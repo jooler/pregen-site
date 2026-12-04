@@ -1,16 +1,9 @@
 ---
 interface Props {
-  type: string;
   data: Record<string, unknown>;
 }
 
-const { type, data } = Astro.props;
-
-const schemaData = {
-  "@context": "https://schema.org",
-  "@type": type,
-  ...data,
-};
+const { data } = Astro.props;
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+<script type="application/ld+json" set:html={JSON.stringify(data)} />

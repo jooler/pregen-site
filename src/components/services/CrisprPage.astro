@@ -1,0 +1,107 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import TabBar from "../common/TabBar.astro";
+import ContentBlock from "../common/ContentBlock.astro";
+import BulletList from "../common/BulletList.astro";
+import Workflow from "../common/Workflow.astro";
+import { getSiteContent } from "../../data/content";
+import { pageSEO } from "../../data/seo";
+import { breadcrumbSchema, serviceSchema } from "../../data/schema";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const seo = pageSEO["crispr-screening"];
+const data = getSiteContent(lang).crispr;
+const tabKeys = ["perturb-seq", "pooled", "arrayed"];
+const homeLabel = lang === "zh" ? "首页" : "Home";
+const servicesLabel = lang === "zh" ? "技术服务" : "Services";
+const schemaDescription =
+  lang === "zh"
+    ? "Perturb-seq、Pooled和Arrayed三大CRISPR筛选服务，用于基因功能发现与靶点鉴定。"
+    : "Perturb-seq, Pooled, and Arrayed CRISPR screening services for gene function discovery and target identification.";
+
+const offers = data.modes.map((mode) => ({
+  name: mode.tab,
+  description: mode.paragraphs.join(" "),
+}));
+---
+
+<PageLayout
+  lang={lang}
+  title={seo.title[lang]}
+  description={seo.description[lang]}
+  keywords={seo.keywords[lang]}
+  canonicalPath={seo.path}
+  pageTitle={data.header.title}
+  pageSubtitle={data.header.subtitle}
+  schemas={[
+    serviceSchema({
+      lang,
+      name: data.header.title,
+      description: schemaDescription,
+      path: seo.path,
+      offers,
+    }),
+    breadcrumbSchema(lang, [
+      { name: homeLabel, path: lang === "zh" ? "/" : "/en/" },
+      { name: servicesLabel, path: lang === "zh" ? "/services/crispr-screening/" : "/en/services/crispr-screening/" },
+      { name: data.header.title, path: seo.path },
+    ]),
+  ]}
+>
+  <div>
+    <TabBar
+      group="screening-modes"
+      id="tab-bar-screening-modes"
+      items={data.modes.map((mode, i) => ({ key: tabKeys[i], label: mode.tab }))}
+    />
+
+    {data.modes.map((mode, modeIndex) => (
+      <div
+        data-tab-content-group="screening-modes"
+        data-tab-content-key={tabKeys[modeIndex]}
+        class={modeIndex === 0 ? "" : "hidden"}
+      >
+        <article itemtype="https://schema.org/Service" itemscope>
+          <div class="mb-8">
+            <img
+              src={mode.image.src}
+              alt={mode.image.alt}
+              width="600"
+              height="400"
+              class="w-full max-w-[480px] h-auto object-contain rounded float-right ml-6 mb-4"
+              loading="lazy"
+            />
+            {mode.paragraphs.map((paragraph) => (
+              <p class="text-text-secondary text-sm leading-relaxed mb-4 text-justify">{paragraph}</p>
+            ))}
+            {mode.sections.map((section, sectionIndex) => (
+              <>
+                {"items" in section && section.items && (
+                  <ContentBlock
+                    heading={section.heading}
+                    headingMb="2"
+                    itemprop={sectionIndex === 0 ? "name" : undefined}
+                  >
+                    <BulletList items={section.items} lang={lang} spacing="2" />
+                  </ContentBlock>
+                )}
+                {"workflow" in section && section.workflow && (
+                  <ContentBlock heading={section.heading} headingMb="4">
+                    <Workflow steps={section.workflow} variant="detailed" />
+                  </ContentBlock>
+                )}
+              </>
+            ))}
+            <div class="clear-both"></div>
+          </div>
+        </article>
+        <p class="mt-6 text-text-secondary/60 text-xs">{mode.note}</p>
+      </div>
+    ))}
+  </div>
+</PageLayout>

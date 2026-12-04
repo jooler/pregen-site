@@ -1,0 +1,156 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import NewsCard from "./NewsCard.astro";
+import { getSiteContent } from "../../data/content";
+import { pageSEO } from "../../data/seo";
+import { breadcrumbSchema, newsItemListSchema } from "../../data/schema";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const seo = pageSEO.news;
+const data = getSiteContent(lang).news;
+const [featured, ...rest] = data.items;
+const secondary = rest.slice(0, 2);
+const remaining = rest.slice(2);
+---
+
+<PageLayout
+  lang={lang}
+  title={seo.title[lang]}
+  description={seo.description[lang]}
+  keywords={seo.keywords[lang]}
+  canonicalPath={seo.path}
+  pageTitle={data.header.title}
+  pageSubtitle={data.header.subtitle}
+  schemas={[
+    newsItemListSchema(lang),
+    breadcrumbSchema(lang, [
+      { name: lang === "zh" ? "首页" : "Home", path: lang === "zh" ? "/" : "/en/" },
+      { name: data.header.title, path: seo.path },
+    ]),
+  ]}
+>
+  <div data-news-grid>
+    <!-- Category Filter -->
+    <div class="flex flex-wrap items-center gap-2 mb-8" id="news-category-filter">
+      {data.pills.map((pill) => (
+        <button
+          class:list={["category-pill", pill.active && "active"]}
+          data-category={pill.key}
+          aria-pressed={pill.active ? "true" : "false"}
+        >
+          {pill.label}
+        </button>
+      ))}
+    </div>
+
+    <script>
+      (function () {
+        const filterId = "news-category-filter";
+        const container = document.getElementById(filterId);
+        if (container) {
+          const pills = container.querySelectorAll(".category-pill");
+          const newsContainer = container.closest("[data-news-grid]");
+
+          pills.forEach((pill) => {
+            pill.addEventListener("click", () => {
+              pills.forEach((p) => {
+                p.classList.remove("active");
+                p.setAttribute("aria-pressed", "false");
+              });
+              pill.classList.add("active");
+              pill.setAttribute("aria-pressed", "true");
+
+              const selectedCategory = pill.getAttribute("data-category");
+              if (!newsContainer) return;
+
+              const cards = newsContainer.querySelectorAll("[data-news-category]");
+              let visibleCount = 0;
+
+              cards.forEach((card) => {
+                if (
+                  selectedCategory === "all" ||
+                  card.getAttribute("data-news-category") === selectedCategory
+                ) {
+                  (card as HTMLElement).style.display = "";
+                  card.classList.add("revealed");
+                  visibleCount++;
+                } else {
+                  (card as HTMLElement).style.display = "none";
+                }
+              });
+
+              const noResults = newsContainer.querySelector("[data-no-results]") as HTMLElement | null;
+              if (noResults) {
+                noResults.classList.toggle("hidden", visibleCount !== 0);
+              }
+            });
+          });
+        }
+      })();
+    </script>
+
+    <!-- Zone A: Featured Article -->
+    <div data-reveal style="transition-delay: 0ms">
+      <div data-news-category={featured.category}>
+        <NewsCard item={featured} variant="featured" readMore={data.readMore} />
+      </div>
+    </div>
+
+    <!-- Zone B: Secondary Articles (2-column) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+      {secondary.map((item, i) => (
+        <div data-reveal style={`transition-delay: ${i * 80}ms`}>
+          <div data-news-category={item.category}>
+            <NewsCard item={item} variant="secondary" readMore={data.readMore} />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Zone C: Compact Articles (3-column) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+      {remaining.map((item, i) => (
+        <div data-reveal style={`transition-delay: ${i * 60}ms`}>
+          <div data-news-category={item.category}>
+            <NewsCard item={item} variant="compact" readMore={data.readMore} />
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="hidden py-16 text-center" data-no-results>
+      <p class="text-text-secondary text-lg">{data.noResults}</p>
+    </div>
+  </div>
+</PageLayout>
+
+<style>
+  .category-pill {
+    cursor: pointer;
+    border-radius: 9999px;
+    border-width: 1px;
+    border-color: rgb(var(--color-border));
+    padding: 0.375rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: rgb(var(--color-text-secondary));
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.2s;
+  }
+  .category-pill:hover {
+    border-color: rgb(var(--color-accent));
+    color: rgb(var(--color-text-primary));
+  }
+  .category-pill.active {
+    border-color: rgb(var(--color-accent));
+    background-color: rgb(var(--color-accent));
+    color: rgb(var(--color-bg-primary));
+  }
+</style>

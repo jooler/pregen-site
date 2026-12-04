@@ -1,0 +1,134 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+import {
+  companyNewsPage,
+  getCompanyNewsArticles,
+  type CompanyNewsArticle,
+} from "../../data/companyNews";
+import { pageSEO } from "../../data/seo";
+import { breadcrumbSchema, companyNewsArticleSchema } from "../../data/schema";
+import { getLocalizedPath } from "../../i18n/utils";
+import type { Locale } from "../../i18n/config";
+
+interface Props {
+  lang: Locale;
+  article: CompanyNewsArticle;
+}
+
+const { lang, article } = Astro.props;
+const page = companyNewsPage[lang];
+const seo = pageSEO.companyNews;
+const articlePath = `/company-news/${article.slug}/`;
+const localizedArticlePath = getLocalizedPath(articlePath, lang);
+const listPath = getLocalizedPath("/company-news/", lang);
+
+const seoTitle = lang === "zh" ? `${article.title.zh} | 派致生物` : `${article.title.en} | PREGEN`;
+const keywords = `${article.category[lang]},${seo.keywords[lang]}`;
+
+const related = getCompanyNewsArticles()
+  .filter((item) => item.slug !== article.slug)
+  .slice(0, 3);
+
+const homeLabel = lang === "zh" ? "首页" : "Home";
+const homePath = lang === "zh" ? "/" : "/en/";
+const articleHref = (slug: string) => getLocalizedPath(`/company-news/${slug}/`, lang);
+---
+
+<PageLayout
+  lang={lang}
+  title={seoTitle}
+  description={article.summary[lang]}
+  keywords={keywords}
+  canonicalPath={articlePath}
+  pageTitle={article.title[lang]}
+  pageSubtitle={`${article.date} · ${article.category[lang]}`}
+  schemas={[
+    companyNewsArticleSchema(lang, article, localizedArticlePath),
+    breadcrumbSchema(lang, [
+      { name: homeLabel, path: homePath },
+      { name: page.header.title, path: listPath },
+      { name: article.title[lang], path: localizedArticlePath },
+    ]),
+  ]}
+>
+  <div class="mx-auto max-w-4xl">
+    <div class="overflow-hidden rounded-xl border border-border bg-bg-card">
+      <img
+        src={article.image}
+        alt={article.imageAlt[lang]}
+        class="max-h-[560px] w-full object-cover"
+        loading="eager"
+      />
+    </div>
+
+    <article class="mt-10 space-y-6">
+      {article.content[lang].map((block) => {
+        if (block.type === "heading") {
+          return (
+            <h2 class="pt-4 text-xl md:text-2xl font-semibold tracking-wide text-text-primary">
+              {block.text}
+            </h2>
+          );
+        }
+
+        if (block.type === "references") {
+          return (
+            <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-text-secondary">
+              {block.items.map((item) => <li>{item}</li>)}
+            </ol>
+          );
+        }
+
+        return (
+          <p class="text-sm md:text-base leading-relaxed text-text-secondary">
+            {block.text}
+          </p>
+        );
+      })}
+    </article>
+
+    <div class="mt-12 border-t border-border pt-8">
+      <a
+        href={listPath}
+        class="inline-flex items-center gap-2 text-sm font-medium text-accent transition-all hover:gap-3"
+      >
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        {page.backToList}
+      </a>
+    </div>
+
+    {related.length > 0 && (
+      <section class="mt-16 border-t border-border pt-10">
+        <h2 class="text-xl md:text-2xl font-semibold tracking-wide">{page.relatedTitle}</h2>
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {related.map((item) => (
+            <a
+              href={articleHref(item.slug)}
+              class="group flex flex-col overflow-hidden rounded-xl border border-border bg-bg-card card-lift"
+            >
+              <div class="relative aspect-[16/9] overflow-hidden bg-bg-card-hover">
+                <img
+                  src={item.image}
+                  alt={item.imageAlt[lang]}
+                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                <div class="mb-2 flex flex-wrap items-center gap-3 text-xs text-text-secondary">
+                  <time datetime={item.date}>{item.date}</time>
+                  <span class="rounded bg-accent/10 px-2 py-0.5 text-accent">{item.category[lang]}</span>
+                </div>
+                <h3 class="text-sm md:text-base font-semibold tracking-wide transition-colors line-clamp-3 group-hover:text-accent">
+                  {item.title[lang]}
+                </h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</PageLayout>
