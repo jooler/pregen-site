@@ -130,14 +130,36 @@ src/
 
 ## 部署
 
-构建产物为纯静态 HTML，可部署到任何静态托管平台：
+构建产物为纯静态 HTML，位于 `dist/` 目录：
 
 ```bash
 npm run build
-# 产物在 dist/ 目录
 ```
 
-支持的平台：Vercel、Netlify、Cloudflare Pages、GitHub Pages 等。
+### CI/CD 自动部署
+
+`main` 分支推送后，GitHub Actions 会自动构建并通过 FTPS 发布到宝塔面板管理的站点，工作流见 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)。
+
+- Push / Pull Request 到 `main`：自动构建；PR 只构建、不部署
+- Push 到 `main` 或手动触发 `workflow_dispatch`：构建成功后通过 FTPS 同步 `dist/` 到站点
+- 手动触发时可勾选 `dry_run`，只测试 FTPS 连接和远程目录，不上传文件
+- 使用显式 FTPS（`AUTH TLS`），兼容宝塔 pure-ftpd 的自签名证书
+
+### GitHub Actions 配置
+
+在仓库 `Settings → Secrets and variables → Actions → Secrets` 中添加：
+
+| Secret | 必填 | 说明 |
+| --- | --- | --- |
+| `FTP_SERVER` | 是 | FTP 主机，填 IP 或域名，不带 `ftp://` |
+| `FTP_USERNAME` | 是 | 宝塔 FTP 账号 |
+| `FTP_PASSWORD` | 是 | 宝塔 FTP 密码 |
+| `FTP_PORT` | 否 | FTP 端口，默认 `21` |
+| `FTP_REMOTE_DIR` | 否 | FTP 账号内的站点目录，填 `/` 表示账号根目录。末尾带不带 `/` 均可 |
+
+> GitHub 不允许把 Secret 的值设为空。宝塔 FTP 账号通常已 chroot 到站点根目录，此时 `FTP_REMOTE_DIR` 填 `/` 即可。
+
+构建产物也可部署到 Vercel、Netlify、Cloudflare Pages、GitHub Pages 等其他静态托管平台。
 
 ## 许可证
 
